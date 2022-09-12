@@ -1,0 +1,207 @@
+
+
+*{margin: 0px; padding: 0px; box-sizing: border-box;}
+a { text-decoration:none;}
+body {font-family: 'Poppins', sans-serif !important; position:relative !important;}
+.logo {width: 25%; }
+.landing-1 .bg-img{ background-image:url(Images/background-1.png); background-repeat: no-repeat; background-size: 100% 60%; padding: 50px 15px 15px; overflow:hidden;}
+.landing-1 .heading-text p { padding: 0; margin: 0; font-size: 20px; color: #fff; font-weight: 500; text-transform: capitalize;}
+.landing-1 h2.heading {font-weight: 700; font-size: 42px; margin: 30px 0;}
+.landing-1 button.btn{ margin-top: 10px; margin-bottom: 50px;}
+.button.btn, button.btn {background: #F0226D; border: none;color: #fff;border-radius: 20px; width: 90%; font-size: 16px; font-weight: 600; padding: 10px; transition:all 0.5s ease; text-transform:capitalize;}
+.button.btn:hover, button.btn:hover{ background:#58C260; color:#fff;}
+.body-content .button{ margin:80px auto 20px;}
+
+.landing-2{ background:#58C260;}
+.landing-2 .bg-img{ background-image: url(Images/background-2.png); background-repeat: no-repeat; background-size: 100% 100%; padding: 50px 15px 0px;}
+.landing-2 img.builder-img {border-radius: 35%;}
+.landing-2 .button-sec {padding: 80px 0;}
+.landing-2 .button-sec a.btn {background: #fff; color: #000; text-align: left; border-radius: 10px; margin-bottom: 20px; font-size: 22px; width: 90%; padding: 20px;
+font-weight: 600; height: auto; background-image:url(Images/right-arrow.png); background-repeat: no-repeat; background-position: 93% 50%; text-transform:capitalize;}
+
+header.header {background: linear-gradient(to right, #F0226D 0%, #ED8052 100%);}
+
+nav.navbar {padding: 20px 20px 50px 20px;}
+.navbar a.back img {width: 20px;}
+.navbar p.title {color: #fff; font-weight: 300; font-size: 20px; text-transform: capitalize; text-align: center; margin: 0;}
+.navbar button.navbar-toggler {float: right; padding: 0;}
+.navbar button.navbar-toggler .navbar-toggler-icon{background: none;}
+.navbar button.navbar-toggler .navbar-toggler-icon img {width: 26px;}
+
+.container-fluid.body-content {padding: 0 20px;}
+.body-content .content-fild {background: #fff; width: 100%; position: relative; margin-top: -30px; border-radius: 10px; padding: 15px;}
+.body-content .content-fild .title h2 {text-align: center; color: #5E5959; font-size: 18px; font-weight: 300; line-height: 30px; text-transform: capitalize;}
+.body-content .content-fild .title .title-border {width: 60px; height: 3px; background: #D9D9D9; margin: 0 auto; margin-top: 10px;}
+.category ul.icon-list {padding: 0; margin: 30px 0;}
+.category ul.icon-list li.item {list-style-type: none; width: 50%; float: left; clear: none; text-align: center; box-sizing: border-box; padding: 0 10px; margin: 0 0 10px 0;}
+.category ul.icon-list li.item .img-box {padding: 15px 0px; border-radius: 10px; box-shadow: 0px 0px 4px rgb(0 0 0 / 25%);}
+.category ul.icon-list li.item a {text-decoration: none; color: #5E5959;}
+.category ul.icon-list li.item a p {padding: 10px 0; margin: 0; font-size: 12px; text-transform: capitalize; font-weight: 500;}
+.category ul.icon-list li.item a::focus{ color:red;}
+.box-btn {clear: both; margin: 20px 0 20px; display: inline-block; width: 100%;}
+.button.btn.next{ background:#E4E4E4; display:block !important; width: 90%; margin: 0 auto;}
+.category ul.icon-list li.active .img-box{ background:#FFE1EC; box-shadow:inset 0px 0px 8px rgba(0, 0, 0, 0.25);}
+.category ul.icon-list li.active a{ color:#F0226D;}
+
+.user-raegister-form, .assign-form, .registration-form {margin: 20px 0;}
+form .form-control, form textarea {margin: 0 0 15px 0; box-shadow: 0px 0px 4px rgb(0 0 0 / 25%); border: none; border-radius: 20px; padding: 10px 15px; color: #858585; width:100%; font-style: italic; text-transform: capitalize; font-size:14px; font-weight:300;}
+form textarea{ min-height:100px; margin-bottom:10px;}
+form button.btn.submit {width: 100%; margin: 20px 0 20px;}
+
+
+.thankyou header.header{ background:#58C260;}
+.thankyou .bg-img{ background-image:url(Images/background-1.png); background-repeat: no-repeat; background-size: 100% 90%; padding: 0;}
+.thankyou .bg-img img.builder-img {position: relative; top: -30px; border-radius: 30%;}
+.thakyou-content {padding: 15px 0;}
+.thakyou-content h2 {color: #F0226D; font-size: 32px; font-weight: 600;}
+.thakyou-content p {color: #5E5959; font-size: 18px; text-transform: capitalize; margin: 0;}
+.thakyou-content span.id {color: #E76293; font-style: italic; font-size: 18px;}
+.thankyou .box-btn{ margin: 50px 0 50px;}
+
+.container-fluid {padding: 0;}
+.navbar-collapse {position: fixed; top: 0px; left: -100%; width: 100%; height: 101%; z-index: 999; background:#fff; transition: left 500ms ease-in-out;}
+.navbar-collapse.show{ left:0 !important; transition: left 500ms ease-in-out;}
+.navbar-collapse .nav-header {background: linear-gradient(to right, #F0226D 0%, #ED8052 100%); padding:20px;}
+.navbar-nav .close .navbar-toggler-icon img {width: 18px !important; margin-top: 10px;}
+.navbar-nav .nav-content ul.nav-menu {padding: 0; margin: 0;}
+.navbar-nav .nav-content ul.nav-menu li.item {padding: 15px; border-bottom: 1px solid #D9D9D9; list-style-type: none;}
+.navbar-nav .nav-content ul.nav-menu li.item a {color: #5E5959; font-size: 14px; text-transform: capitalize;}
+.navbar-nav .nav-content ul.nav-menu li.item a:hover{ color:#F0226D;}
+.navbar-nav .nav-content ul.nav-menu li.item a img {margin: 0 15px 0 0;}
+button:focus:not(:focus-visible){outline: 0 !important; box-shadow: none !important;}
+
+.asign-id {padding: 0 10px;}
+.asign-id p {margin: 0 0 5px 0; color: #5E5959;}
+.asign-id h6 {font-weight: 700; color: #E76293; font-style: italic;}
+.assign-details {background: #F5F5F5; border-radius: 10px; padding: 15px;}
+.assign-details p {margin: 0 0 3px 0; color: #5E5959; font-size: 14px;}
+.assign-details h4 {font-size: 16px; color: #5E5959; margin-bottom: 20px; font-weight: 700;}
+.assign-details h6 {color: #5E5959; font-size: 14px; font-weight: 600; margin: 5px 0;}
+
+.status-list {margin: 20px 0;}
+.status-list .img-box {float: left; width: 50px; height: 50px; border: 1px solid #D9D9D9; padding: 10px; border-radius: 10px; display: flex; margin: 0 20px 0 0;}
+.status-list p {margin: 0 0 5px 0; color: #5E5959; font-size: 14px;}
+.status-list h4{color: #5E5959; font-size: 16px; font-weight: 700;}
+.status-list h4.active{ color:#FF6B00;}
+.status-list .row{ margin-bottom:20px;}
+
+.registration-form select.form-control {background-image: url(Images/down-icon.png); background-position: 95% 17px; background-repeat: no-repeat; background-size: 12px auto; cursor: pointer;}
+
+.thankyou2 .bg-img img.builder-img{border-radius: 50px;}
+.login-agent h2{ color:#000; font-size: 32px; font-weight: 600; text-transform:capitalize;}
+.login-agent-content {padding: 15px;}
+.login-form {padding: 15px 0;}
+
+
+.profile-content .profile-pic {float: left; width:55px; margin-right:10px;}
+.profile-content p {margin: 0 0 5px 0; color: #5E5959; font-size: 14px; text-transform: capitalize;}
+.profile-content h4 a {color: #5E5959; font-size: 16px; font-weight: 700; text-transform: capitalize;}
+.profile-content .row {margin-bottom: 20px;}
+.profile-content h4.active {color: #58C260;}
+.profile-content .list {box-shadow: 0px 0px 4px rgb(0 0 0 / 15%); padding: 10px; border-radius: 10px; margin-bottom: 15px;}
+
+.help-content ul.nav.nav-tabs {border: none;}
+.help-content ul.nav.nav-tabs li {border-right: 1px solid #D9D9D9;}
+.help-content ul.nav.nav-tabs li:last-child {border: none;}
+.help-content ul.nav.nav-tabs li a {background: none; border-radius: 0; color: #5E5959; font-weight: 600; border: none; position:relative;}
+.help-content ul.nav.nav-tabs li a.active::after {content: ""; position: absolute; width: 80%; height: 2px; background: #D9D9D9; bottom: 0; left: auto; margin: 0 auto;
+display: flex; right: auto;}
+.help-content .tab-content {margin: 20px 0;}
+.help-content .tab-content .tab-pane .inner-box {box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15); border-radius: 10px; padding: 15px; margin-bottom:20px;}
+.help-content .tab-content .tab-pane p {font-size: 14px; margin: 0; color: #5E5959; text-transform:capitalize;}
+.help-content .tab-content .tab-pane h4 {color: #5E5959; font-size: 16px; font-weight: 700; margin-bottom: 5px; text-transform:capitalize;}
+.help-details .box-btn{ margin-top:0;}
+
+.about-content .about-logo {margin-bottom: 20px;}
+.about-content .about-logo img {width: 25%;}
+.about-content .about-us{box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15); border-radius: 10px; padding: 15px; margin-bottom:20px;}
+.about-content .about-us p {font-size: 14px; margin: 0; color: #5E5959; text-transform:capitalize;}
+.about-content .about-us h4 {color: #5E5959; font-size: 16px; font-weight: 700; margin-bottom: 5px; text-transform:capitalize;}
+.about .box-btn{ margin-top:0;}
+
+.upload-img {box-shadow: 0px 0px 4px rgb(0 0 0 / 25%); border-radius: 10px; padding: 10px 15px; height: auto; position: relative;}
+.upload-img input#myFile {box-shadow: none; margin: 5px 0 0;}
+.upload-img span {color: #858585; font-style: italic; text-transform: capitalize;}
+
+.chose-category .button.btn.back {width: 40%; text-align: center; margin: 0 10px;}
+.chose-category .button.btn.next {width: 40%; margin: 0 10px;  display: inline-block !important; background:#F0226D;}
+.user-registert h1 span {color: #F0226D;}
+.user-registert h1 {text-align: center; font-size: 14px; font-weight: 600;}
+.user-raegister-form form button.btn {width: 40%; text-align: center; margin: 50px 10px;}
+.btn.back{background:#5E5959 !important;}
+.btn.back:hover{background:#F0226D !important;}
+.thankyou .button.btn {margin: 10px 0;}
+.thankyou .button.btn.Assignment, .assign-form button.btn.submit {background: #58C260;}
+.thankyou .button.btn.Assignment:hover, .assign-form button.btn.submit:hover{background:#F0226D !important;}
+
+.payment-section {margin: 20px 0 0;}
+.payment-section h2.sec-title {background: #eee; padding: 10px; font-size: 14px; border-radius: 5px; margin-bottom: 15px;}
+
+.payment-section .card {border: 1px solid #d9d9d9; padding: 0px; margin: 0 0 15px 0;}
+.payment-section .card .card-header {padding: 0; margin: 0; border: none;}
+.payment-section .card .card-header .accordion-button {background-color: transparent; padding: 15px; border: none; font-size: 14px; font-weight: 600; text-transform: capitalize; box-shadow: none; color: #000;}
+.payment-section .card-content{ padding:10px;}
+.payment-section .card-content .card-body {padding: 10px; background: #f8f8f8; border-radius: 5px;}
+.payment-section .payment-form .mb-3 {margin: 5px 0 !important;}
+.payment-section .payment-form .mb-3.mt-3 label {width: 100%; position: relative; margin: 0 0 5px 0;}
+.payment-section .payment-form .mb-3.mt-3 label img {width: 60px; position: absolute; right: 0; bottom: 5px;}
+.payment-section .card .card-header .accordion-button::after {background-image: none; content: "\f106"; font-family: FontAwesome; transform: rotate(0deg); font-size:17px; position: absolute; right: 10px; top: 13px;}
+.payment-section .card .card-header .accordion-button:not(.collapsed)::after{background-image: none; content: "\f107"; font-family: FontAwesome;}
+.payment-section .payment-form .mb-3.mt-3 input {border-radius: 0; box-shadow: none; border: 1px solid #d9d9d9;}
+.payment-section .payment-form .form-check {border: 1px solid #d9d9d9; background: #fff; padding: 10px 15px;}
+.payment-section .payment-form .form-check {border: 1px solid #d9d9d9; background: #fff; overflow: hidden; padding: 10px 15px;}
+.payment-section .payment-form .form-check input {float: left; margin: 7px 10px 0 0;}
+.payment-section .payment-form .form-check label img {width: 120px;}
+.payment-section .payment-form .amount {margin: 10px 0;}
+.payment-section .payment-form .amount h3 {float: left; color: #299cd6; font-size: 18px;}
+.payment-section .payment-form .amount span {font-size: 12px; padding: 0 0 0 5px;}
+.payment-section .payment-form .button {margin: 0;}
+.payment-section .payment-form .button button {background: #6cbb68; width: auto; border-radius: 0; padding: 10px 15px; font-size: 14px; font-weight: normal;}
+.payment-section .footer-cardimg { background: #f0f0f0; padding: 15px; margin: 20px 0; text-align:center;}
+.payment-section .footer-cardimg img{ width:90%;}
+.profile-content .bell-icon {margin: 10px 0 0;}
+.profile-content .bell-icon img {width: 100%;}
+.profile-content .exprience {margin: 0 0 20px; overflow: hidden;}
+.profile-content .exprience ul {padding: 0; margin: 0;}
+.profile-content .exprience ul li {list-style-type: none; border: 1px solid #E76293; border-radius: 15px; padding: 5px 15px; float: left; margin: 0px 5px 7px 0;}
+
+.all-secvices .content-fild .title h2 {color: #fff;}
+.all-secvices .col-12.content-fild {background: #858585;}
+.select-services {margin: 30px 0 0;}
+.select-services label {color: #fff;}
+.select-services input {border: none;}
+.select-services input:checked{ background:#fff; border:none;}
+.select-services input:checked[type=checkbox]{ background-image:none;}
+.select-services input:checked[type=checkbox]::before {content: "\f00c"; font-family: FontAwesome; color: #58C260; position: relative; top: -5px; left: 2px; font-size: 12px;}
+.category .button.btn{margin: 20px auto;}
+
+
+@media (min-width: 992px){
+.navbar-expand-lg .navbar-toggler {display: block;}
+.navbar-expand-lg .navbar-collapse {display: inline-block !important; flex-basis: auto;}
+.navbar-expand-lg .navbar-nav {flex-direction: column; width: 100%;}
+}
+
+@media only screen and ( max-width:480px){
+.navbar button.navbar-toggler .navbar-toggler-icon img {width: 20px;}
+.navbar p.title{ font-size:16px;}
+.about-content .about-us h4, .help-content ul.nav.nav-tabs li a, .help-content .tab-content .tab-pane h4{ font-size:14px;}
+.about-content .about-us p, .help-content .tab-content .tab-pane p{ font-size:13px;}
+button.btn, .button.btn{ font-size:14px; padding:12px;}
+.body-content .content-fild .title h2{ font-size:15px; line-height: 24px;}
+form .form-control, form textarea{ font-size:13px;}
+.asign-id p{ font-size:14px;}
+.asign-id h6, .assign-details h4, .status-list h4.active{ font-size:14px;}
+.assign-details p{ font-size:13px;}
+.login-agent h2, .thakyou-content h2{ font-size:28px;}
+.select-services label {font-size: 14px; font-weight: 300;}
+.landing-1 h2.heading{ font-size:28px;}
+.landing-1 .heading-text p{ font-size:16px; font-weight: 400;}
+.landing-2 .button-sec a.btn{ font-size:16px;}
+.payment-section .card .card-header .accordion-button{ font-size:13px;}
+.payment-section .payment-form .amount h3{ font-size:16px;}
+.payment-section .payment-form .mb-3.mt-3 label{ font-size:14px;}
+.profile-content h4 a, .profile-content h4{ font-size:14px;}
+.profile-content .exprience ul li{ font-size:13px;}
+.thakyou-content p, .thakyou-content span.id{ font-size:16px;}
+}

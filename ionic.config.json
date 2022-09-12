@@ -1,0 +1,7 @@
+{
+  "name": "m10",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

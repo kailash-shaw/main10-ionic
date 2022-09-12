@@ -1,0 +1,134 @@
+<ion-content class="category">
+  <header class="header">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="col-2">
+          <a class="back" href="#"><img src="assets/Images/left-arrow.png" alt=""></a>
+        </div>
+        <div class="col-8">
+          <p class="title">services</p>
+        </div>
+        <div class="col-2">
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+            aria-label="Toggle navigation"><span class="navbar-toggler-icon"><img src="assets/Images/menu-icon.png"
+                alt=""></span></button>
+          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+              <div class="nav-header">
+                <div class="row">
+                  <div class="col-6"><a href="#"><img src="assets/Images/menu-logo.png" alt=""></a></div>
+                  <div class="col-6"><button class="navbar-toggler border-0 close" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+                      aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"><img
+                          src="assets/Images/close-icon.png" alt=""></span></button></div>
+                </div>
+              </div>
+              <div class="nav-content">
+                <ul class="nav-menu">
+                  <li class="item"><a href="help-center.html" class="menu-links"><img src="assets/Images/help-icon.png"
+                        alt="">Help Center</a></li>
+                  <li class="item"><a href="track-assignment.html" class="menu-links"><img
+                        src="assets/Images/task-icon.png" alt="">Track my Task</a></li>
+                  <li class="item"><a href="provider-registration.html" class="menu-links"><img
+                        src="assets/Images/service-icon.png" alt="">Asign New Service</a></li>
+                  <li class="item"><a href="agent-register.html" class="menu-links"><img
+                        src="assets/Images/partner-icon.png" alt="">Register as Partner</a></li>
+                  <li class="item"><a href="about.html" class="menu-links"><img src="assets/Images/about-icon.png"
+                        alt="">About
+                      Main10</a></li>
+                  <li class="item"><a href="#" class="menu-links"><img src="assets/Images/share-icon.png" alt="">Share
+                      Main10</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </nav>
+    </div>
+  </header>
+
+  <div class="container-fluid body-content">
+    <div class="col-12 content-fild">
+      <div class="title">
+        <h2>Choose Your required service<br> type from below</h2>
+        <div class="title-border"></div>
+      </div>
+      <ul class="icon-list">
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/icon-(1).png" alt="" /></div>
+            <p>Electricals</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/home-appliance.png" alt="" /></div>
+            <p>Home Appliance</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/icon-(3).png" alt="" /></div>
+            <p>Electro mechanical</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/Fire-&-Safety.png" alt="" /></div>
+            <p>Fire & Safety</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/Civil-structural.png" alt="" /></div>
+            <p>Civil & Structural</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/Fabrication-Fencing.png" alt="" /></div>
+            <p>Fabrication & Fencing</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/icon-(7).png" alt="" /></div>
+            <p>Plumber</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/icon-(8).png" alt="" /></div>
+            <p>Painting</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/Furniture.png" alt="" /></div>
+            <p>Furniture</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/Gardening.png" alt="" /></div>
+            <p>Gardening</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/High-Tension.png" alt="" /></div>
+            <p>High Tension</p>
+          </a></li>
+        <li class="item"><a href="javascript:void(0)" class="select-category">
+            <div class="img-box"><img src="assets/Images/Low-Tension.png" alt="" /></div>
+            <p>Low Tension</p>
+          </a></li>
+      </ul>
+      <div class="box-btn text-center">
+        <a href="file:///C:/Users/Sabir/Desktop/Main10/chose-category2.html" class="button btn next">Go to Next Step</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $( document ).ready( function () {
+      $( ".select-category" ).focus( function () {
+        $( ".next" ).css( "background", "#F0226D" ).fadeOut( 200 );
+      } );
+    } );
+
+    jQuery( document ).ready( function () {
+      jQuery( '.item' ).click( function ( event ) {
+        //remove all pre-existing active classes
+        jQuery( '.active' ).removeClass( 'active' );
+
+        //add the active class to the link we clicked
+        jQuery( this ).addClass( 'active' );
+        event.preventDefault();
+      } );
+    } );
+
+  </script>
+</ion-content>
