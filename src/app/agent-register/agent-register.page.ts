@@ -175,11 +175,7 @@ export class AgentRegisterPage implements OnInit {
     if ( img===null ) {
       return '';
     } else {
-      alert( 178 );
-      alert( img );
       const converted=this.webview.convertFileSrc( img );
-      alert( 179 );
-      alert( converted );
       return converted;
     }
   }
@@ -295,8 +291,6 @@ export class AgentRegisterPage implements OnInit {
       .copyFile( namePath, currentName, this.file.dataDirectory, newFileName )
       .then(
         success => {
-          alert( '294' );
-          alert( newFileName );
           this.updateStoredImages( newFileName );
         },
         err => {
@@ -309,33 +303,8 @@ export class AgentRegisterPage implements OnInit {
 
   async updateStoredImages( name ) {
     try {
-      alert( 'namename' );
-      alert( name );
-      const images=name;
-      //this.storage.getItem( STORAGE_KEY ).then( async images => {
-
-      alert( '310' );
-      alert( images );
-      //const arr=JSON.parse( images );
-      /*if ( !arr ) {
-        const newImages=[name];
-        alert( 'newImages' );
-        alert( newImages );
-        this.storage.setItem( STORAGE_KEY, JSON.stringify( newImages ) );
-      } else {
-        arr.push( name );
-
-        alert( 'arr' );
-        alert( arr );
-        this.storage.setItem( STORAGE_KEY, JSON.stringify( arr ) );
-      }*/
-
       const filePath=this.file.dataDirectory+name;
-      alert( '330' );
-      alert( filePath );
       const resPath=this.pathForImage( filePath );
-      alert( 'resPath' );
-      alert( resPath );
       const user_info=this.fullData[0];
       const newEntry={
         name,
@@ -383,10 +352,6 @@ export class AgentRegisterPage implements OnInit {
 
       const loading=await this.loadingController.create();
       await loading.present();
-
-
-      alert( 'url' );
-      alert( this.url );
       await this.http.post( this.url, imgData ).pipe( finalize( () => {
 
         this.loginErr={
@@ -401,8 +366,10 @@ export class AgentRegisterPage implements OnInit {
         alert( `res.status=>${res.status}` );
         if ( res ) {
           alert( res );
+          loading.dismiss();
         } else {
           this.presentToast( 'File upload failed.' );
+          loading.dismiss();
         }
       } );
     } );
@@ -434,9 +401,6 @@ export class AgentRegisterPage implements OnInit {
     if ( this.incrLen<this.arrLen ) {
 
       const imgEntry=this.fullData[this.incrImg];
-
-      alert( 438 );
-      alert( imgEntry.filePath );
       if ( imgEntry.filePath ) {
         await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
           await ( entry as FileEntry ).file( async file => {
@@ -448,7 +412,6 @@ export class AgentRegisterPage implements OnInit {
               } );
 
               if ( imgEntry.first_name==='' ) {
-                alert( 448 );
                 alert( 'Please fill first name.' );
                 return false;
               } else if ( imgEntry.first_name.length<=3 ) {
@@ -489,10 +452,11 @@ export class AgentRegisterPage implements OnInit {
               imgData.append( 'file', imgBlob, file.name );
               imgData.append( 'first_name', imgEntry.first_name );
               imgData.append( 'last_name', imgEntry.last_name );
-
               imgData.append( 'address', imgEntry.address );
-              imgData.append( 'zip', imgEntry.zip );
+              imgData.append( 'zip', imgEntry.address );
               imgData.append( 'phone', imgEntry.phone );
+              imgData.append( 'service', imgEntry.service );
+              imgData.append( 'experience', imgEntry.experience );
 
             };
 
@@ -510,12 +474,13 @@ export class AgentRegisterPage implements OnInit {
                   this.incrLen++;
 
                   await this.uploadImageData();
-                  const user=await res.user;
+                  const user=await res.data.user;
                   localStorage.setItem( 'userInfo', JSON.stringify( user ) );
 
 
                   console.log( user );
                   localStorage.setItem( 'userInfo', JSON.stringify( user ) );
+                  localStorage.setItem( 'token', res.data.token );
                   this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
 
 
@@ -529,10 +494,10 @@ export class AgentRegisterPage implements OnInit {
 
 
                 } else {
-                  alert( JSON.stringify( res.msg ) );
+                  alert( JSON.stringify( res ) );
                   this.presentToast( 'File upload failed.' );
                   this.loginErr.errStatus=true;
-                  this.loginErr.msg=res.msg;
+                  this.loginErr.msg=res.message;
 
                   setTimeout( () => {
                     this.loginErr.errStatus=false;
@@ -572,8 +537,6 @@ export class AgentRegisterPage implements OnInit {
         } );
 
       } else {
-        alert( 575 );
-        alert( imgEntry );
         if ( imgEntry.first_name==='' ) {
           alert( 'Please fill the first name.' );
           return false;
@@ -626,24 +589,27 @@ export class AgentRegisterPage implements OnInit {
 
         await this.api.authApiPostFile( this.url, imgData, true ).then(
           async ( res: any ) => {
-
+            alert( 'file response' );
+            alert( res );
             loading.dismiss();
             if ( res.status ) {
               this.incrLen++;
 
               await this.uploadImageData();
-              const user=await res.user;
+              const user=await res.data.user;
 
               console.log( user );
               localStorage.setItem( 'userInfo', JSON.stringify( user ) );
+              localStorage.setItem( 'token', JSON.stringify( res.data.token ) );
               this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
               this.setData( user );
               alert( 'You have update your profile successfully.' );
 
 
             } else {
-              alert( JSON.stringify( res.msg ) );
+              alert( JSON.stringify( res.message ) );
               this.presentToast( 'File upload failed.' );
+              loading.dismiss();
               this.loginErr.errStatus=true;
               this.loginErr.msg=res.msg;
 
@@ -683,7 +649,6 @@ export class AgentRegisterPage implements OnInit {
 
     } else {
       if ( this.incrLen===this.arrLen ) {
-
         this.loginErr={
           errStatus: true,
           msg: 'You have update your profile successfully.'
