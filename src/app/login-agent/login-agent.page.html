@@ -66,13 +66,14 @@
             <form name="" action="" method="">
               <input type="tel" class="form-control" id="phone" placeholder="Enter Your Phone">
               <div class="col-12  px-0 mx-0 text-center">
-                <button type="submit" class="btn submit">Check</button>
+                <button type="submit" class="btn submit" [routerLink]="['/profile']">Check</button>
               </div>
             </form>
           </div>
         </div>
-
       </div>
     </div>
+    <span class="new_provider">New Provider? <a class="register_now" [routerLink]="['/agent-register']">Register Now</a>
+    </span>
   </div>
 </ion-content>

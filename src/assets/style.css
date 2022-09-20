@@ -2,17 +2,17 @@
 
 *{margin: 0px; padding: 0px; box-sizing: border-box;}
 a { text-decoration:none;}
-body {font-family: 'Poppins', sans-serif !important; position:relative !important;}
+body {font-family: 'Poppins', sans-serif !important; position:relative !important;    background: #fff !important;}
 .logo {width: 25%; }
 .landing-1 .bg-img{ background-image:url(Images/background-1.png); background-repeat: no-repeat; background-size: 100% 60%; padding: 50px 15px 15px; overflow:hidden;}
 .landing-1 .heading-text p { padding: 0; margin: 0; font-size: 20px; color: #fff; font-weight: 500; text-transform: capitalize;}
-.landing-1 h2.heading {font-weight: 700; font-size: 42px; margin: 30px 0;}
+.landing-1 h2.heading {font-weight: 700; font-size: 42px; margin: 20px 0;}
 .landing-1 button.btn{ margin-top: 10px; margin-bottom: 50px;}
 .button.btn, button.btn {background: #F0226D; border: none;color: #fff;border-radius: 20px; width: 90%; font-size: 16px; font-weight: 600; padding: 10px; transition:all 0.5s ease; text-transform:capitalize;}
 .button.btn:hover, button.btn:hover{ background:#58C260; color:#fff;}
 .body-content .button{ margin:80px auto 20px;}
 
-.landing-2{ background:#58C260;}
+.landing-2{ background:#58C260 !important;}
 .landing-2 .bg-img{ background-image: url(Images/background-2.png); background-repeat: no-repeat; background-size: 100% 100%; padding: 50px 15px 0px;}
 .landing-2 img.builder-img {border-radius: 35%;}
 .landing-2 .button-sec {padding: 80px 0;}

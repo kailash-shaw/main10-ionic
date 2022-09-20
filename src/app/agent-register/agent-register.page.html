@@ -54,39 +54,109 @@
   <div class="container-fluid body-content">
     <div class="col-12 content-fild">
       <div class="title">
-        <h2>Please fill up the form below<br> to Join as service provider</h2>
+        <h2>Please fill up the form below<br> to Join as service provider </h2>
         <div class="title-border"></div>
       </div>
-      <div class="registration-form">
-        <form name="" action="" method="">
-          <input type="text" class="form-control" id="name" placeholder="Enter Your Name">
-          <input type="tel" class="form-control" id="phone" placeholder="Enter Your Phone">
-          <select aria-invalid="false" aria-required="true" class="form-control" name="service">
-            <option value="Choose service type">Choose service type</option>
-            <option value="High Tension Electricals">High Tension Electricals</option>
-            <option value="Low Tension Electricals">Low Tension Electricals</option>
-            <option value="Home Appliance">Home Appliance</option>
-            <option value="Electro mechanical">Electro mechanical</option>
-            <option value="Fire & Safety">Fire & Safety</option>
-            <option value="Fabrication & Fencing">Fabrication & Fencing</option>
-            <option value="Civil & Structural">Civil & Structural</option>
-            <option value="Painting">Painting</option>
-            <option value="Plumber">Plumber</option>
-            <option value="House keeping">Furniture</option>
-            <option value="Gardening">Gardening</option>
-          </select>
-          <input type="text" class="form-control" id="address" placeholder="Enter Your Address">
-          <input id="zip" class="form-control" name="zip" type="number" placeholder="Enter Postal Pin">
-          <input type="number" class="form-control" id="working" placeholder="How many years you are working?">
-          <div class="upload-img"><span>Upload Profile photo</span>
-            <input type="file" accept="image" class=" form-control" id="myFile" name="filename"
-              placeholder="Upload problem images">
-          </div>
-          <div class="col-12  px-0 mx-0 text-center">
-            <button type="submit" class="btn submit">Register Now</button>
-          </div>
-        </form>
+
+      <div *ngIf="fullData.length>0">
+
+        <ion-slides [options]="slideOpts">
+          <ion-slide *ngFor="let p of fullData; let i = index">
+
+            <div class="clear"></div>
+            <ion-grid fixed>
+              <ion-row>
+                <ion-col>
+                  <ion-item>
+                    <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
+                      *ngIf="loginErr.errStatus">
+                      {{ loginErr.msg }}
+                    </label>
+                  </ion-item>
+
+
+                  <div class="registration-form">
+                    <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
+                      *ngIf="loginErr.errStatus">
+                      {{ loginErr.msg }}
+                    </label>
+
+
+                    <form name="" action="" method="">
+                      <input type="text" class="form-control" id="first_name" placeholder="Enter Your First Name"
+                        (change)="updateOpt($event,i,'first_name')" value="{{ p.first_name }}" name="first_name"
+                        required>
+
+                      <input type="text" class="form-control" id="last_name" placeholder="Enter Your Last Name"
+                        (change)="updateOpt($event,i,'last_name')" value="{{ p.last_name }}" name="last_name" required>
+
+                      <input type="tel" class="form-control" (change)="updateOpt($event,i,'phone')"
+                        value="{{ p.phone }}" id="phone" placeholder="Enter Your Phone" name="phone" required>
+
+
+                      <ion-select placeholder="Choose service type" [multiple]="true" class="form-control"
+                        (ionChange)="updateOpt($event,i,'service')" value="{{ p.service }}" name="service" required>
+
+                        <ion-select-option value="High Tension Electrical">High Tension Electrical</ion-select-option>
+                        <ion-select-option value="Low Tension Electrical">Low Tension Electrical</ion-select-option>
+                        <ion-select-option value="Home Appliance">Home Appliance</ion-select-option>
+                        <ion-select-option value="Electro mechanical">Electro mechanical</ion-select-option>
+                        <ion-select-option value="Fire & Safety">Fire & Safety</ion-select-option>
+                        <ion-select-option value="Fabrication & Fencing">Fabrication & Fencing</ion-select-option>
+                        <ion-select-option value="Civil & Structural">Civil & Structural</ion-select-option>
+                        <ion-select-option value="Painting">Painting</ion-select-option>
+                        <ion-select-option value="Plumber">Plumber</ion-select-option>
+                        <ion-select-option value="House keeping">Furniture</ion-select-option>
+                        <ion-select-option value="Gardening">Gardening</ion-select-option>
+                      </ion-select>
+
+                      <input type="text" class="form-control" id="address" placeholder="Enter Your Address"
+                        (change)="updateOpt($event,i,'address')" value="{{ p.address }}" name="address" required>
+
+                      <input id="zip" class="form-control" name="zip" type="number" placeholder="Enter Postal Pin"
+                        (change)="updateOpt($event,i,'zip')" value="{{ p.zip }}" name="zip" required>
+                      <input type="number" class="form-control" id="experience"
+                        placeholder="How many years you are working?" (change)="updateOpt($event,i,'experience')"
+                        value="{{ p.experience }}" name="experience" required>
+
+
+                      <div class="upload-img" (click)="selectImage()">
+                        <span>Upload Profile photo</span>
+                        <!-- <input type="file" accept="image" class=" form-control" id="myFile" name="filename"
+                          placeholder="Upload problem images"> -->
+
+                        <img *ngIf="p.image_path" src="{{ p.image_path }}" alt="" />
+
+                        <img *ngIf="!p.image_path" src="../../assets/Images/sample-profile.png" alt="" />
+                        <span *ngIf="p.image_path">{{ p.image_path }}</span>
+                        <span>{{ p.image_path }}</span>
+
+                      </div>
+
+                      <div class="col-12  px-0 mx-0 text-center">
+                        <button type="submit" class="btn submit" (click)="startUpload()">Register
+                          Now </button>
+                      </div>
+                    </form>
+                  </div>
+
+
+
+                </ion-col>
+
+              </ion-row>
+            </ion-grid>
+
+
+
+
+          </ion-slide>
+        </ion-slides>
+
       </div>
+
+
+
     </div>
   </div>
 </ion-content>

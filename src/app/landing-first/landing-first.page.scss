@@ -1,0 +1,9 @@
+img {
+  max-width: 80%;
+  border: 0;
+}
+@media only screen and (max-width: 480px) {
+  .landing-1 h2.heading {
+    font-size: 26px;
+  }
+}
