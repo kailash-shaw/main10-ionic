@@ -127,18 +127,11 @@ export class AgentRegisterPage implements OnInit {
   }
 
   async load() {
-    this.task_id=this.activatedRoute.snapshot.paramMap.get( 'task_id' );
 
     this.userInfo=( localStorage.getItem( 'userInfo' ) )? JSON.parse( localStorage.getItem( 'userInfo' ) ):[];
-    // this.job_type = localStorage.getItem( 'job_type' );
 
     this.fullData=[];
-
-
-    console.log( 'asas', ( typeof this.userInfo.first_name ) );
-
     this.fullData=[{
-
       first_name: ( this.userInfo.first_name )? this.userInfo.first_name:'',
       last_name: ( this.userInfo.last_name )? this.userInfo.last_name:'',
       phone: ( this.userInfo.phone )? this.userInfo.phone:'',
@@ -147,8 +140,6 @@ export class AgentRegisterPage implements OnInit {
       service: ( this.userInfo.service )? this.userInfo.service:'',
       experience: ( this.userInfo.address )? this.userInfo.experience:'',
       image_path: ( this.userInfo.profile )? this.userInfo.profile:'../../assets/Images/sample-profile.png',
-
-
     }];
 
   }
@@ -313,6 +304,7 @@ export class AgentRegisterPage implements OnInit {
         last_name: user_info.last_name,
         address: user_info.address,
         zip: user_info.zip,
+        phone: user_info.phone,
         service: user_info.service,
         experience: user_info.experience,
         filePath
@@ -401,6 +393,7 @@ export class AgentRegisterPage implements OnInit {
     if ( this.incrLen<this.arrLen ) {
 
       const imgEntry=this.fullData[this.incrImg];
+
       if ( imgEntry.filePath ) {
         await this.file.resolveLocalFilesystemUrl( imgEntry.filePath ).then( async entry => {
           await ( entry as FileEntry ).file( async file => {
@@ -414,14 +407,14 @@ export class AgentRegisterPage implements OnInit {
               if ( imgEntry.first_name==='' ) {
                 alert( 'Please fill first name.' );
                 return false;
-              } else if ( imgEntry.first_name.length<=3 ) {
+              } else if ( imgEntry.first_name.length<=2 ) {
                 alert( 'Please fill first name more than 3 characters.' );
                 return false;
               }
               if ( imgEntry.last_name==='' ) {
                 alert( 'Please fill falst name.' );
                 return false;
-              } else if ( imgEntry.last_name.length<=3 ) {
+              } else if ( imgEntry.last_name.length<=2 ) {
                 alert( 'Please fill last name more than 3 characters.' );
                 return false;
               }
@@ -460,37 +453,35 @@ export class AgentRegisterPage implements OnInit {
 
             };
 
-            // alert( `file=>${file}` );
             reader.readAsArrayBuffer( file );
             const loading=await this.loadingController.create();
             await loading.present();
 
             await this.api.authApiPostFile( this.url, imgData, true ).then(
               async ( res: any ) => {
-
                 loading.dismiss();
-                if ( res.status ) {
-
+                if ( res.success ) {
                   this.incrLen++;
-
-                  await this.uploadImageData();
-                  const user=await res.data.user;
-                  localStorage.setItem( 'userInfo', JSON.stringify( user ) );
-
-
-                  console.log( user );
-                  localStorage.setItem( 'userInfo', JSON.stringify( user ) );
-                  localStorage.setItem( 'token', res.data.token );
-                  this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
+                  if ( this.incrLen===this.arrLen ) {
+                    const user=await res.data.user;
+                    localStorage.setItem( 'userInfo', JSON.stringify( user ) );
+                    localStorage.setItem( 'token', res.data.token );
+                    this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
 
 
 
-                  this.setData( user );
-                  alert( 'You have update your profile successfully.' );
+                    this.setData( user );
+                    alert( 'You have update your profile successfully.' );
 
-                  setTimeout( async () => {
-                    await this.load();
-                  }, 3000 );
+                    setTimeout( async () => {
+                      await this.load();
+                    }, 3000 );
+
+                    this.route.navigate( ['/payment'] );
+                    return;
+                  } else {
+                    await this.uploadImageData();
+                  }
 
 
                 } else {
@@ -514,6 +505,7 @@ export class AgentRegisterPage implements OnInit {
                   this.route.navigate( ['/login'] );
                 } else {
                   alert( 'onSubmit:=>'+JSON.stringify( err ) );
+                  loading.dismiss();
                 }
               }
             ).catch( err => {
@@ -526,6 +518,7 @@ export class AgentRegisterPage implements OnInit {
                   this.route.navigate( ['/login'] );
                 } else {
                   alert( 'onSubmit:=>'+JSON.stringify( err ) );
+                  loading.dismiss();
                 }
               }
 
@@ -540,14 +533,14 @@ export class AgentRegisterPage implements OnInit {
         if ( imgEntry.first_name==='' ) {
           alert( 'Please fill the first name.' );
           return false;
-        } else if ( imgEntry.first_name.length<=3 ) {
+        } else if ( imgEntry.first_name.length<=2 ) {
           alert( 'Please fill the first name more than 3 characters.' );
           return false;
         }
         if ( imgEntry.last_name==='' ) {
           alert( 'Please fill the last name.' );
           return false;
-        } else if ( imgEntry.last_name.length<=3 ) {
+        } else if ( imgEntry.last_name.length<=2 ) {
           alert( 'Please fill the last name more than 3 characters.' );
           return false;
         }
@@ -586,26 +579,23 @@ export class AgentRegisterPage implements OnInit {
         const loading=await this.loadingController.create();
         await loading.present();
 
-
         await this.api.authApiPostFile( this.url, imgData, true ).then(
           async ( res: any ) => {
-            alert( 'file response' );
-            alert( res );
             loading.dismiss();
-            if ( res.status ) {
+            if ( res.success ) {
               this.incrLen++;
 
-              await this.uploadImageData();
-              const user=await res.data.user;
-
-              console.log( user );
-              localStorage.setItem( 'userInfo', JSON.stringify( user ) );
-              localStorage.setItem( 'token', JSON.stringify( res.data.token ) );
-              this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
-              this.setData( user );
-              alert( 'You have update your profile successfully.' );
-
-
+              if ( this.incrLen===this.arrLen ) {
+                await this.uploadImageData();
+              } else {
+                const user=await res.data.user;
+                localStorage.setItem( 'userInfo', JSON.stringify( user ) );
+                localStorage.setItem( 'token', res.data.token );
+                this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
+                alert( 'You have update your profile successfully.' );
+                this.route.navigate( ['/payment'] );
+                return;
+              }
             } else {
               alert( JSON.stringify( res.message ) );
               this.presentToast( 'File upload failed.' );
@@ -616,8 +606,7 @@ export class AgentRegisterPage implements OnInit {
               setTimeout( () => {
                 this.loginErr.errStatus=false;
               }, 10000 );
-
-              // loading.dismiss();
+              return;
             }
           },
           err => {
@@ -653,7 +642,7 @@ export class AgentRegisterPage implements OnInit {
           errStatus: true,
           msg: 'You have update your profile successfully.'
         };
-
+        return;
       }
     }
   }
