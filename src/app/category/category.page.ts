@@ -1,24 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 declare let $: any;
 declare let jQuery: any;
-@Component({
+@Component( {
   selector: 'app-category',
   templateUrl: './category.page.html',
   styleUrls: ['./category.page.scss'],
-})
+} )
 export class CategoryPage implements OnInit {
 
   constructor() { }
 
   ngOnInit() {
-    $( document ).ready( function() {
-      $( '.select-category' ).focus( function() {
+    $( document ).ready( function () {
+      $( '.select-category' ).focus( function () {
         $( '.next' ).css( 'background', '#F0226D' ).fadeOut( 200 );
       } );
     } );
 
-    jQuery( document ).ready( function() {
-      jQuery( '.item' ).click( function( event ) {
+    jQuery( document ).ready( function () {
+      jQuery( '.item' ).click( function ( event ) {
         //remove all pre-existing active classes
         jQuery( '.active' ).removeClass( 'active' );
 
@@ -28,6 +28,10 @@ export class CategoryPage implements OnInit {
       } );
     } );
 
+  }
+
+  setService( service ) {
+    localStorage.setItem( 'service', service );
   }
 
 }

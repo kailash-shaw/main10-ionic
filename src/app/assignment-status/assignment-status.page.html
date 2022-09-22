@@ -17,7 +17,8 @@
             <div class="navbar-nav">
               <div class="nav-header">
                 <div class="row">
-                  <div class="col-6"><a href="#"><img src="assets/Images/menu-logo.png" alt=""></a></div>
+                  <div class="col-6"><a [routerLink]="['/landing-first']"><img src="assets/Images/menu-logo.png"
+                        alt=""></a></div>
                   <div class="col-6"><button class="navbar-toggler border-0 close" type="button"
                       data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
                       aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"><img
@@ -51,7 +52,7 @@
   </header>
 
   <div class="container-fluid body-content">
-    <div class="col-12 content-fild">
+    <div class="col-12 content-fild" *ngIf="showForm">
       <div class="asign-id">
         <p>Assignment ID</p>
         <h6># 402-9295826-1660304</h6>
@@ -107,6 +108,21 @@
         <a [routerLink]="['/category']" class="button btn">Assign another service</a>
       </div>
     </div>
+    <div class="content-fild profile-content" *ngIf="!showForm">
+      <div class="row">
+        <div class="col-12">
+          <div class="alert alert-warning profation" role="alert">
+            Please provide valid service code.
+          </div>
+        </div>
+        <div class="col-3  px-0 mx-0 text-center">
+          <button type="submit" class="btn back" [routerLink]="['/track-assignment']">Back</button>
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
 
 </ion-content>

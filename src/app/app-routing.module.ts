@@ -12,7 +12,7 @@ const routes: Routes=[
   //   loadChildren: () => import('./folder/folder.module').then( m => m.FolderPageModule)
   // },
   {
-    path: 'profile',
+    path: 'profile/:mobile',
     loadChildren: () => import( './profile/profile.module' ).then( m => m.ProfilePageModule )
   },
   {
@@ -24,7 +24,7 @@ const routes: Routes=[
     loadChildren: () => import( './agent-register/agent-register.module' ).then( m => m.AgentRegisterPageModule )
   },
   {
-    path: 'assignment-status',
+    path: 'assignment-status/:code',
     loadChildren: () => import( './assignment-status/assignment-status.module' ).then( m => m.AssignmentStatusPageModule )
   },
   {

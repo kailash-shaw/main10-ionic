@@ -1,15 +1,69 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ApiService } from './../services/api.service';
 
-@Component({
+
+
+@Component( {
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
-})
+} )
 export class ProfilePage implements OnInit {
+  mobile: any;
 
-  constructor() { }
+  res: any;
+  keepLogin=true;
+  loginErr={
+    errStatus: false,
+    msg: ''
+  };
+  showForm=false;
+  userInfo: any=[];
 
-  ngOnInit() {
+  url: any='view-agent-profile';
+
+
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private api: ApiService,
+    private router: Router
+  ) { }
+
+  async ngOnInit() {
+    this.mobile=this.activatedRoute.snapshot.paramMap.get( 'mobile' );
+
+    console.log( 'this.mobile', this.mobile );
+    await this.getAgentInfo();
   }
+  async getAgentInfo() {
+    await this.api.postApiData( `${this.url}/${this.mobile}`, true ).then( async ( res: any ) => {
+      if ( res.success ) {
+        this.showForm=true;
+        this.userInfo=await res.data.user;
+      } else {
+        this.showForm=false;
+        alert( res.data.phone[0] );
+        this.userInfo=[];
+      }
 
+
+    },
+      err => {
+        this.showForm=false;
+        console.log( 'err', err );
+        if ( err.status===401 ) {
+          alert( err.error.message );
+          this.router.navigate( ['/login'] );
+        } else {
+          console.log( err.error );
+          // alert( 'ngOnInit:=>'+JSON.stringify( err ) );
+          if ( err.error.data ) {
+            alert( err.error.data.phone[0] );
+          }
+        }
+
+      } );
+  }
 }
