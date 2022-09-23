@@ -39,6 +39,7 @@ const STORAGE_KEY='kailash_shaw';
 import { ApiService } from '../services/api.service';
 
 
+declare let RazorpayCheckout: any;
 
 @Component( {
   selector: 'app-agent-register',
@@ -93,6 +94,13 @@ export class AgentRegisterPage implements OnInit {
   userInfo: any;
 
   sync: any;
+
+  // currency: any='INR';
+  razor_key: any='rzp_test_3pGo55JjOeL5aI';
+  paymentAmount=200*100;
+  currency='INR';
+  payment_id: any;
+  payment_status: any;
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -478,7 +486,8 @@ export class AgentRegisterPage implements OnInit {
                     }, 3000 );
 
                     // this.route.navigate( ['/payment'] );
-                    this.route.navigate( ['/thank-you-second'] );
+                    // this.route.navigate( ['/thank-you-second'] );
+                    await this.payWithRazor();
                     return;
                   } else {
                     await this.uploadImageData();
@@ -587,16 +596,17 @@ export class AgentRegisterPage implements OnInit {
               this.incrLen++;
 
               if ( this.incrLen===this.arrLen ) {
-                await this.uploadImageData();
-              } else {
                 const user=await res.data.user;
                 localStorage.setItem( 'userInfo', JSON.stringify( user ) );
                 localStorage.setItem( 'token', res.data.token );
                 this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
                 alert( 'You have update your profile successfully.' );
                 // this.route.navigate( ['/payment'] );
-                this.route.navigate( ['/thank-you-second'] );
+                // this.route.navigate( ['/thank-you-second'] );
+                await this.payWithRazor();
                 return;
+              } else {
+                await this.uploadImageData();
               }
             } else {
               alert( JSON.stringify( res.message ) );
@@ -758,4 +768,86 @@ export class AgentRegisterPage implements OnInit {
 
   }
 
+
+
+
+  async payWithRazor() {
+    await this.api.razarPay( RazorpayCheckout, this.razor_key, this.paymentAmount ).then(
+      async ( res: any ) => {
+        console.log( 'dfdfdf', res );
+        if ( res.status ) {
+          await this.updateAgentPayment( res.paymentId, 'success' );
+        } else {
+          alert( res.message );
+        }
+      },
+      err => {
+        console.log( 'err', err );
+
+      }
+
+    ).catch( err => {
+
+      console.log( 'err', err );
+      if ( err.status===401 ) {
+        alert( err.error.message );
+        localStorage.clear();
+        this.route.navigate( ['/login'] );
+      } else {
+        alert( err );
+        this.presentToast( 'Error while reading file.' );
+      }
+
+    } );
+
+  }
+
+
+  async updateAgentPayment( paymentId, paymentStatus ) {
+    const data={
+      payment_id: paymentId,
+      payment_amount: this.paymentAmount/100,
+      payment_status: paymentStatus
+    };
+
+    await this.api.authApiPostData( 'update-agent-payment', data, true ).then(
+      async ( res: any ) => {
+
+        if ( res.success ) {
+          alert( 'Your account has been created successfully.' );
+          this.route.navigate( ['/thank-you-second'] );
+          return;
+        } else {
+          alert( JSON.stringify( res.message ) );
+
+          this.loginErr.errStatus=true;
+          this.loginErr.msg=res.msg;
+
+          return;
+        }
+      },
+      err => {
+        console.log( 'err', err );
+        if ( err.status===401 ) {
+          alert( 'auth error:=>'+JSON.stringify( err ) );
+          this.route.navigate( ['/login'] );
+        } else {
+          alert( 'ngOnInit:=>'+JSON.stringify( err ) );
+        }
+      }
+
+    ).catch( err => {
+
+      console.log( 'err', err );
+      if ( err.status===401 ) {
+        alert( err.error.message );
+        localStorage.clear();
+        this.route.navigate( ['/login'] );
+      } else {
+        alert( err );
+        this.presentToast( 'Error while reading file.' );
+      }
+
+    } );
+  }
 }

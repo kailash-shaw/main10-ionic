@@ -197,6 +197,48 @@ export class ApiService {
     } );
   }
 
+  /***:- post api data -:***/
+  async razarPay( RazorpayCheckout, razor_key, paymentAmount ) {
+
+    return new Promise<any>( async ( resolve, reject ) => {
+
+      const options={
+        description: 'Credits towards main10 registrations',
+        image: 'https://i.imgur.com/3g7nmJC.png',
+        currency: 'INR', // your 3 letter currency code
+        key: razor_key, // your Key Id from Razorpay dashboard
+        amount: paymentAmount, // Payment amount in smallest denomiation e.g. cents for USD
+        name: 'foo',
+        prefill: {
+          email: 'admin@enappd.com',
+          contact: '9621323231',
+          name: 'Enappd'
+        },
+        theme: {
+          color: '#F37254'
+        },
+        modal: {
+          ondismiss() {
+            alert( 'dismissed' );
+          }
+        }
+      };
+
+      const successCallback=function ( payment_id ) {
+        // alert( 'payment_id: '+payment_id );
+        resolve( { status: true, paymentId: payment_id } );
+      };
+
+      const cancelCallback=function ( error ) {
+        alert( error.description+' (Error '+error.code+')' );
+        reject( { status: false, message: 'Payment Failed' } );
+      };
+
+      // RazorpayCheckout.setKeyID( 'rzp_test_3pGo55JjOeL5aI' );
+      await RazorpayCheckout.open( options, successCallback, cancelCallback );
+
+    } );
+  }
   getApiData1( apiUrl: string, loader=false ): Observable<any> {
     return this.http.get<any>( this.BASE_URL+apiUrl, httpOptions ).pipe(
       tap( heroes => console.log( 'fetched products' ) ),
@@ -228,5 +270,7 @@ export class ApiService {
     }
     return returnData;
   }
+
+
 
 }
