@@ -18,7 +18,7 @@ export class AssignmentStatusPage implements OnInit {
     msg: ''
   };
   showForm=false;
-  userInfo: any=[];
+  serviceInfo: any=[];
 
   url: any='view-service-status';
 
@@ -40,11 +40,11 @@ export class AssignmentStatusPage implements OnInit {
     await this.api.postApiData( `${this.url}/${this.serviceCode}`, true ).then( async ( res: any ) => {
       if ( res.success ) {
         this.showForm=true;
-        this.userInfo=await res.data.service;
+        this.serviceInfo=await res.data.service;
       } else {
         this.showForm=false;
         alert( res.data.phone[0] );
-        this.userInfo=[];
+        this.serviceInfo=[];
       }
 
 

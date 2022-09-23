@@ -477,7 +477,8 @@ export class AgentRegisterPage implements OnInit {
                       await this.load();
                     }, 3000 );
 
-                    this.route.navigate( ['/payment'] );
+                    // this.route.navigate( ['/payment'] );
+                    this.route.navigate( ['/thank-you-second'] );
                     return;
                   } else {
                     await this.uploadImageData();
@@ -593,7 +594,8 @@ export class AgentRegisterPage implements OnInit {
                 localStorage.setItem( 'token', res.data.token );
                 this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
                 alert( 'You have update your profile successfully.' );
-                this.route.navigate( ['/payment'] );
+                // this.route.navigate( ['/payment'] );
+                this.route.navigate( ['/thank-you-second'] );
                 return;
               }
             } else {

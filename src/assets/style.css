@@ -70,9 +70,9 @@ form button.btn.submit {width: 100%; margin: 20px 0 20px;}
 .navbar-nav .nav-content ul.nav-menu li.item a img {margin: 0 15px 0 0;}
 button:focus:not(:focus-visible){outline: 0 !important; box-shadow: none !important;}
 
-.asign-id {padding: 0 10px;}
-.asign-id p {margin: 0 0 5px 0; color: #5E5959;}
-.asign-id h6 {font-weight: 700; color: #E76293; font-style: italic;}
+.Assign-id {padding: 0 10px;}
+.Assign-id p {margin: 0 0 5px 0; color: #5E5959;}
+.Assign-id h6 {font-weight: 700; color: #E76293; font-style: italic;}
 .assign-details {background: #F5F5F5; border-radius: 10px; padding: 15px;}
 .assign-details p {margin: 0 0 3px 0; color: #5E5959; font-size: 14px;}
 .assign-details h4 {font-size: 16px; color: #5E5959; margin-bottom: 20px; font-weight: 700;}
@@ -190,8 +190,8 @@ display: flex; right: auto;}
 button.btn, .button.btn{ font-size:14px; padding:12px;}
 .body-content .content-fild .title h2{ font-size:15px; line-height: 24px;}
 form .form-control, form textarea{ font-size:13px;}
-.asign-id p{ font-size:14px;}
-.asign-id h6, .assign-details h4, .status-list h4.active{ font-size:14px;}
+.Assign-id p{ font-size:14px;}
+.Assign-id h6, .assign-details h4, .status-list h4.active{ font-size:14px;}
 .assign-details p{ font-size:13px;}
 .login-agent h2, .thakyou-content h2{ font-size:28px;}
 .select-services label {font-size: 14px; font-weight: 300;}
