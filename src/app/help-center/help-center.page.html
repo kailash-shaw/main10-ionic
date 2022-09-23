@@ -55,68 +55,51 @@
   <div class="container-fluid body-content">
     <div class="content-fild help-content">
       <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#taker">Service taker</a></li>
-        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#provider">Service Provider</a></li>
+        <li class="nav-item" (click)="tabClick(1)"><a class="nav-link {{ type===1?'active':'' }}" data-bs-toggle="tab"
+            href="#taker">Service
+            taker</a></li>
+        <li class="nav-item" (click)="tabClick(2)"><a class="nav-link {{ type===2?'active':'' }}" data-bs-toggle="tab"
+            href="#provider">Service Provider</a></li>
       </ul>
       <div class="tab-content">
-        <div id="taker" class="container tab-pane active">
-          <div class="inner-box">
-            <h4>How it works?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
+        <div id="taker" class="container tab-pane {{ type===1?'active':'fade' }}">
+          <div *ngIf="type===1">
+            <div class="inner-box" *ngFor="let help of helpInfo;">
+              <h4>{{ help.title }}</h4>
+              <div class="" [innerHTML]="help.descriptions | safeHTML:'html'"></div>
+            </div>
           </div>
-          <div class="inner-box">
-            <h4>what is main10?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-          </div>
-          <div class="inner-box">
-            <h4>Vivamus ultrices dolor non nisi?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-          </div>
-          <div class="inner-box">
-            <h4>Fusce vel aliquet mi?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-          </div>
-
         </div>
-        <div id="provider" class="container tab-pane fade">
-          <div class="inner-box">
-            <h4>How it works?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-          </div>
-          <div class="inner-box">
-            <h4>what is main10?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-          </div>
-          <div class="inner-box">
-            <h4>Vivamus ultrices dolor non nisi?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-          </div>
-          <div class="inner-box">
-            <h4>Fusce vel aliquet mi?</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-            <br>
-            <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
+
+
+        <div id="provider" class="container tab-pane  {{ type===2?'active':'fade' }}">
+          <div *ngIf="type===2">
+            <div class="inner-box" *ngFor="let help of helpInfo;">
+              <h4>{{ help.title }}</h4>
+              <div class="" [innerHTML]="help.descriptions | safeHTML:'html'"></div>
+            </div>
           </div>
         </div>
       </div>
 
     </div>
+
+    <div class="content-fild help-content" *ngIf="!showForm">
+      <div class="row">
+        <div class="col-12">
+          <div class="alert alert-warning profation" role="alert">
+            No Data Found.
+          </div>
+        </div>
+        <div class="col-3  px-0 mx-0 text-center">
+          <button type="submit" class="btn back" [routerLink]="['/login-agent']">Back</button>
+        </div>
+
+      </div>
+
+    </div>
     <div class="box-btn text-center">
-      <button type="button" class="btn">Assign a service</button>
+      <button type="button" class="btn" [routerLink]="['/category']">Assign a service</button>
     </div>
   </div>
 

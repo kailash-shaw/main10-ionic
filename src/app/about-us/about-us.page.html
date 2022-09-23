@@ -53,35 +53,33 @@
   </header>
 
   <div class="container-fluid body-content">
-    <div class="content-fild about-content">
+    <div class="content-fild about-content" *ngIf="showForm">
       <div class="about-logo text-center"><a href="#"><img src="assets/Images/logo.png" alt=""></a></div>
-      <div class="about-us">
-        <h4>Who we are</h4>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-        <br>
-        <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-      </div>
-      <div class="about-us">
-        <h4>What we do</h4>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-        <br>
-        <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-      </div>
-      <div class="about-us">
-        <h4>Vivamus ultrices dolor non nis</h4>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-        <br>
-        <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
-      </div>
-      <div class="about-us">
-        <h4>Vivamus ultrices dolor non nis</h4>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-        <br>
-        <p>Pellentesque hendrerit massa urna, non molestie nulla molestie vitae. </p>
+      <div class="about-us" *ngFor="let about of aboutUsInfo;">
+        <h4>{{ about.title }}</h4>
+
+        <div class="" [innerHTML]="about.descriptions | safeHTML:'html'"></div>
+
       </div>
     </div>
+
+    <div class="content-fild profile-content" *ngIf="!showForm">
+      <div class="row">
+        <div class="col-12">
+          <div class="alert alert-warning profation" role="alert">
+            No Data Found.
+          </div>
+        </div>
+        <div class="col-3  px-0 mx-0 text-center">
+          <button type="submit" class="btn back" [routerLink]="['/login-agent']">Back</button>
+        </div>
+
+      </div>
+
+    </div>
+
     <div class="box-btn text-center">
-      <button type="button" class="btn">Assign a service</button>
+      <button type="button" class="btn" [routerLink]="['/category']">Assign a service</button>
     </div>
   </div>
 
