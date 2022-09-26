@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
@@ -8,13 +8,14 @@ import { UserRegistrationPageRoutingModule } from './user-registration-routing.m
 
 import { UserRegistrationPage } from './user-registration.page';
 
-@NgModule({
+@NgModule( {
   imports: [
+    ReactiveFormsModule,
     CommonModule,
     FormsModule,
     IonicModule,
     UserRegistrationPageRoutingModule
   ],
   declarations: [UserRegistrationPage]
-})
-export class UserRegistrationPageModule {}
+} )
+export class UserRegistrationPageModule { }

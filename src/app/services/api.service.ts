@@ -208,14 +208,14 @@ export class ApiService {
         currency: 'INR', // your 3 letter currency code
         key: razor_key, // your Key Id from Razorpay dashboard
         amount: paymentAmount, // Payment amount in smallest denomiation e.g. cents for USD
-        name: 'foo',
+        name: 'User Name',
         prefill: {
-          email: 'admin@enappd.com',
-          contact: '9621323231',
-          name: 'Enappd'
+          email: 'kailash.shaw17@gmail.com',
+          contact: '9163003897',
+          name: 'Kailash Shaw'
         },
         theme: {
-          color: '#F37254'
+          color: '#F41A71'
         },
         modal: {
           ondismiss() {

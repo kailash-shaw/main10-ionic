@@ -54,91 +54,182 @@
 
   <div class="container-fluid body-content">
     <div class="col-12 content-fild">
-      <div class="title user-registert">
-        <h1>Choosen service: <span>{{ service }}</span></h1>
-        <h2>Please fill up the form below </h2>
-        <div class="title-border"></div>
-      </div>
-      <!-- <div class="user-raegister-form"> -->
-      <div *ngIf="fullData.length>0">
+      <form name="" action="" method="" [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+        <div class="title user-registert">
+          <h1>Choosen service: <span>{{ service }}</span></h1>
+          <h2>Please fill up the form below </h2>
+          <div class="title-border"></div>
+        </div>
+        <!-- <div class="user-raegister-form"> -->
 
-        <ion-slides [options]="slideOpts">
-          <ion-slide *ngFor="let p of fullData; let i = index">
-
-            <div class="clear"></div>
-            <ion-grid fixed>
-              <ion-row>
-                <ion-col>
-                  <ion-item>
-                    <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
-                      *ngIf="loginErr.errStatus">
-                      {{ loginErr.msg }}
-                    </label>
-                  </ion-item>
+        <div class="user-raegister-form">
+          <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;" *ngIf="loginErr.errStatus">
+            {{ loginErr.msg }}
+          </label>
 
 
-                  <div class="user-raegister-form">
-                    <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
-                      *ngIf="loginErr.errStatus">
-                      {{ loginErr.msg }}
-                    </label>
+
+          <input type="text" class="form-control" id="first_name" placeholder="Enter Your First Name"
+            formControlName="first_name" name="first_name" required>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.first_name">
+              <div class="error-message" *ngIf="validationsForm.get('first_name').hasError(validation.type) && (validationsForm.get('first_name').dirty ||
+              validationsForm.get('first_name').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
+
+          <input type="text" class="form-control" id="last_name" placeholder="Enter Your Last Name"
+            formControlName="last_name" name="last_name" required>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.last_name">
+              <div class="error-message" *ngIf="validationsForm.get('last_name').hasError(validation.type) &&
+                  (validationsForm.get('last_name').dirty ||
+              validationsForm.get('last_name').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
+
+          <input type="email" class="form-control" id="email" placeholder="Your Email" formControlName="email"
+            name="email" required>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.email">
+              <div class="error-message" *ngIf="validationsForm.get('email').hasError(validation.type) && (validationsForm.get('email').dirty
+                  ||
+              validationsForm.get('email').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
 
 
-                    <form name="" action="" method="">
-                      <input type="text" class="form-control" id="first_name" placeholder="Enter Your First Name"
-                        (change)="updateOpt($event,i,'first_name')" value="{{ p.first_name }}" name="first_name"
-                        required>
+          <input type="tel" class="form-control" value="" id="phone" placeholder="Enter Your Phone" name="phone"
+            required formControlName="phone">
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.phone">
+              <div class="error-message" *ngIf="validationsForm.get('phone').hasError(validation.type) && (validationsForm.get('phone').dirty ||
+              validationsForm.get('phone').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
 
-                      <input type="text" class="form-control" id="last_name" placeholder="Enter Your Last Name"
-                        (change)="updateOpt($event,i,'last_name')" value="{{ p.last_name }}" name="last_name" required>
-                      <input type="email" class="form-control" id="email" placeholder="Your Email"
-                        (change)="updateOpt($event,i,'email')" value="{{ p.email }}" name="email" required>
+          <input type="text" class="form-control" id="address" placeholder="Enter Your Address"
+            formControlName="address" name="address" required>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.address">
+              <div class="error-message" *ngIf="validationsForm.get('address').hasError(validation.type) &&
+                  (validationsForm.get('address').dirty ||
+              validationsForm.get('address').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
 
-                      <input type="tel" class="form-control" (change)="updateOpt($event,i,'phone')"
-                        value="{{ p.phone }}" id="phone" placeholder="Enter Your Phone" name="phone" required>
+          <input id="zip" class="form-control" name="zip" type="tel" placeholder="Enter Postal Pin"
+            formControlName="zip" required>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.zip">
+              <div class="error-message" *ngIf="validationsForm.get('zip').hasError(validation.type) && (validationsForm.get('zip').dirty ||
+              validationsForm.get('zip').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
 
-                      <input type="text" class="form-control" id="address" placeholder="Enter Your Address"
-                        (change)="updateOpt($event,i,'address')" value="{{ p.address }}" name="address" required>
+          <input type="landmark" class="form-control" id="landmark" placeholder="Landmark" formControlName="landmark"
+            name="landmark" required>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.landmark">
+              <div class="error-message" *ngIf="validationsForm.get('landmark').hasError(validation.type) &&
+                (validationsForm.get('landmark').dirty ||
+              validationsForm.get('landmark').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
 
-                      <input id="zip" class="form-control" name="zip" type="number" placeholder="Enter Postal Pin"
-                        (change)="updateOpt($event,i,'zip')" value="{{ p.zip }}" name="zip" required>
-
-                      <input type="landmark" class="form-control" id="email" placeholder="Landmark"
-                        (change)="updateOpt($event,i,'landmark')" value="{{ p.landmark }}" name="landmark" required>
-
-                      <textarea name="details" id="requirement" placeholder="Write your requirement in detail."
-                        (change)="updateOpt($event,i,'details')" value="{{ p.details }}" required></textarea>
-
-                      <div class="upload-img" (click)="selectImage()">
-                        <span>Upload Problem Image</span>
-
-                        <img *ngIf="p.image_path" src="{{ p.image_path }}" alt="" />
-
-                        <img *ngIf="!p.image_path" src="../../assets/Images/sample-profile.png" alt="" />
+          <textarea name="details" id="requirement" placeholder="Write your requirement in detail."
+            formControlName="details" required></textarea>
+          <div class="validation-errors">
+            <ng-container *ngFor="let validation of validationMessages.details">
+              <div class="error-message" *ngIf="validationsForm.get('details').hasError(validation.type) &&
+                  (validationsForm.get('details').dirty ||
+              validationsForm.get('details').touched)">
+                <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                <ion-label color="danger"> {{ validation.message }}</ion-label>
+              </div>
+            </ng-container>
+          </div>
 
 
-                      </div>
 
-                      <div class="col-12  px-0 mx-0 text-center">
-                        <button type="submit" class="btn back" [routerLink]="['/category']">Back to list</button>
-                        <button type="submit" class="btn submit" (click)="startUpload()">Submit</button>
-                      </div>
+          <!-- <div class="col-12  px-0 mx-0 text-center">
+            <button type="submit" class="btn back" [routerLink]="['/category']">Back to list</button>
+            <button type="submit" class="btn submit">Submit</button>
+          </div> -->
 
-                    </form>
-                  </div>
+          <!-- </form> -->
+        </div>
 
-                </ion-col>
 
-              </ion-row>
-            </ion-grid>
+        <div class="upload-img" (click)="selectImage()">
+          <span>Click here to Upload Problem Image</span>
+        </div>
 
-          </ion-slide>
-        </ion-slides>
+        <div *ngIf="fullData.length>0">
 
-      </div>
+          <ion-slides [options]="slideOpts">
+            <ion-slide *ngFor="let p of fullData; let i = index">
 
-      <!-- </div> -->
+              <div class="clear"></div>
+              <ion-grid fixed>
+                <ion-row>
+                  <ion-col>
+
+
+                    <div class="upload-img">
+                      <i class="fa fa-times" aria-hidden="true" (click)="deleteImage(i, p )"></i>
+                      <!-- <span>Upload Problem Image</span> -->
+
+                      <img *ngIf="p.image_path" src="{{ p.image_path }}" alt="" />
+
+                      <img *ngIf="!p.image_path" src="../../assets/Images/sample-profile.png" alt="" />
+
+
+                    </div>
+
+
+                    <!-- </form> -->
+                    <!-- </div> -->
+
+                  </ion-col>
+
+                </ion-row>
+              </ion-grid>
+
+            </ion-slide>
+          </ion-slides>
+
+        </div>
+
+        <!-- </div> -->
+        <div class="col-12 mt-1  px-0 mx-0 text-center">
+          <button type="submit" class="btn submit" [disabled]="!validationsForm.valid">Submit</button>
+          <button type="submit" class="btn back" [routerLink]="['/category']">Back to list</button>
+        </div>
+      </form>
     </div>
+
   </div>
 
 </ion-content>

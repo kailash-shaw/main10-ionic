@@ -12,7 +12,7 @@ import {
   AlertController,
   ModalController
 } from '@ionic/angular';
-
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import {
   HttpClient
 } from '@angular/common/http';
@@ -37,6 +37,7 @@ import { finalize } from 'rxjs/operators';
 const STORAGE_KEY='kailash_shaw';
 
 import { ApiService } from '../services/api.service';
+import { HelperService } from '../services/helper.service';
 
 
 @Component( {
@@ -87,6 +88,8 @@ export class UserRegistrationPage implements OnInit {
   service: any;
 
   constructor(
+    private helperService: HelperService,
+    private formBuilder: FormBuilder,
     private activatedRoute: ActivatedRoute,
     private router: ActivatedRoute,
     private route: Router,
@@ -114,25 +117,87 @@ export class UserRegistrationPage implements OnInit {
     private storage: NativeStorage,
   ) { }
 
+  validationsForm: FormGroup;
+  validationMessages=this.helperService.validationMessage();
+
   async ngOnInit() {
     this.service=localStorage.getItem( 'service' );
     await this.load();
   }
 
   async load() {
+    this.validationsForm=this.formBuilder.group( {
+      first_name: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      last_name: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      email: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required,
+          Validators.pattern( '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$' )
+        ] )
+      ),
+      landmark: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      details: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      address: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      phone: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.minLength( 10 ),
+          Validators.maxLength( 10 ),
+          Validators.required
+          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+        ] )
+      ),
+      zip: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.minLength( 6 ),
+          Validators.maxLength( 6 ),
+          Validators.required
+          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+        ] )
+      )
+    } );
+
+
 
     this.userInfo=( localStorage.getItem( 'userInfo' ) )? JSON.parse( localStorage.getItem( 'userInfo' ) ):[];
     this.fullData=[];
-    this.fullData=[{
-      first_name: '',
-      last_name: '',
-      address: '',
-      zip: '',
-      phone: '',
-      email: '',
-      landmark: '',
-      details: ''
-    }];
+    // this.fullData=[{
+    //   first_name: '',
+    //   last_name: '',
+    //   address: '',
+    //   zip: '',
+    //   phone: '',
+    //   email: '',
+    //   landmark: '',
+    //   details: ''
+    // }];
 
   }
 
@@ -270,24 +335,17 @@ export class UserRegistrationPage implements OnInit {
     try {
       const filePath=this.file.dataDirectory+name;
       const resPath=this.pathForImage( filePath );
-      const user_info=this.fullData[0];
+      // const user_info=this.fullData[0];
       const newEntry={
         name,
         image_path: resPath,
-        first_name: user_info.first_name,
-        last_name: user_info.last_name,
-        address: user_info.address,
-        zip: user_info.zip,
-        phone: user_info.phone,
-        email: user_info.email,
-        landmark: user_info.landmark,
-        details: user_info.details,
         filePath
       };
 
-      this.fullData=[];
+      // this.fullData=[];
       this.fullData.push( newEntry );
-      this.checkEmptyValue();
+      this.fullData=this.fullData.reverse();
+      // this.checkEmptyValue();
       this.validateSubmitBtn=true;
       this.ref.detectChanges(); // trigger change detection cycle
       //} );
@@ -301,7 +359,7 @@ export class UserRegistrationPage implements OnInit {
 
 
   /***:- post api data -:***/
-  async startUpload() {
+  async startUpload( issueId ) {
 
     this.incrLen=0;
     this.arrLen=this.fullData.length;
@@ -311,7 +369,7 @@ export class UserRegistrationPage implements OnInit {
 
     return new Promise( async ( resolve, reject ) => {
 
-      await this.uploadImageData();
+      await this.uploadImageData( issueId );
       await loading.dismiss();
       return resolve( true );
 
@@ -320,7 +378,7 @@ export class UserRegistrationPage implements OnInit {
 
 
 
-  async uploadImageData() {
+  async uploadImageData( issueId ) {
     if ( this.incrLen<this.arrLen ) {
 
       const imgEntry=this.fullData[this.incrImg];
@@ -335,55 +393,8 @@ export class UserRegistrationPage implements OnInit {
                 type: file.type
               } );
 
-              if ( imgEntry.first_name==='' ) {
-                alert( 'Please fill first name.' );
-                return false;
-              } else if ( imgEntry.first_name.length<=2 ) {
-                alert( 'Please fill first name more than 3 characters.' );
-                return false;
-              }
-              if ( imgEntry.last_name==='' ) {
-                alert( 'Please fill last name.' );
-                return false;
-              } else if ( imgEntry.last_name.length<=2 ) {
-                alert( 'Please fill last name more than 3 characters.' );
-                return false;
-              }
-
-
-              if ( imgEntry.address==='' ) {
-                alert( 'Please fill the address' );
-                return false;
-              }
-
-              if ( imgEntry.email==='' ) {
-                alert( 'Please fill the email.' );
-                return false;
-              }
-              if ( imgEntry.zip==='' ) {
-                alert( 'Please fill the zip code.' );
-                return false;
-              }
-              if ( imgEntry.phone==='' ) {
-                alert( 'Please fill the phone number.' );
-                return false;
-              }
-              if ( imgEntry.landmark==='' ) {
-                alert( 'Please fill the landmark.' );
-                return false;
-              }
-
-
               imgData.append( 'file', imgBlob, file.name );
-              imgData.append( 'first_name', imgEntry.first_name );
-              imgData.append( 'last_name', imgEntry.last_name );
-              imgData.append( 'address', imgEntry.address );
-              imgData.append( 'zip', imgEntry.address );
-              imgData.append( 'phone', imgEntry.phone );
-              imgData.append( 'email', imgEntry.email );
-              imgData.append( 'landmark', imgEntry.landmark );
-              imgData.append( 'details', imgEntry.details );
-              imgData.append( 'service', this.service );
+              imgData.append( 'service_id', issueId );
 
 
             };
@@ -391,26 +402,21 @@ export class UserRegistrationPage implements OnInit {
             reader.readAsArrayBuffer( file );
             const loading=await this.loadingController.create();
             await loading.present();
-
-            await this.api.authApiPostFile( this.url, imgData, true ).then(
+            await this.api.authApiPostFile( 'upload-service-image', imgData, true ).then(
               async ( res: any ) => {
                 loading.dismiss();
                 if ( res.success ) {
                   this.incrLen++;
                   if ( this.incrLen===this.arrLen ) {
                     // const user=await res.data.user;
-                    localStorage.setItem( 'service_code', res.data.service_code );
-
                     localStorage.removeItem( 'service' );
-                    alert( 'You request submitted successfully.' );
+                    alert( 'Your request submitted successfully.' );
 
                     this.route.navigate( ['/thank-you'] );
                     return;
                   } else {
-                    await this.uploadImageData();
+                    await this.uploadImageData( issueId );
                   }
-
-
                 } else {
                   alert( JSON.stringify( res ) );
                   this.presentToast( 'File upload failed.' );
@@ -420,7 +426,6 @@ export class UserRegistrationPage implements OnInit {
                   setTimeout( () => {
                     this.loginErr.errStatus=false;
                   }, 10000 );
-
                   // loading.dismiss();
                 }
               },
@@ -431,7 +436,7 @@ export class UserRegistrationPage implements OnInit {
                   localStorage.clear();
                   this.route.navigate( ['/login'] );
                 } else {
-                  alert( 'onSubmit:=>'+JSON.stringify( err ) );
+                  alert( 'file upload err:=> '+JSON.stringify( err ) );
                   loading.dismiss();
                 }
               }
@@ -444,7 +449,7 @@ export class UserRegistrationPage implements OnInit {
                   localStorage.clear();
                   this.route.navigate( ['/login'] );
                 } else {
-                  alert( 'onSubmit:=>'+JSON.stringify( err ) );
+                  alert( 'file upload catch:=> '+JSON.stringify( err ) );
                   loading.dismiss();
                 }
               }
@@ -457,123 +462,14 @@ export class UserRegistrationPage implements OnInit {
         } );
 
       } else {
-        if ( imgEntry.first_name==='' ) {
-          alert( 'Please fill the first name.' );
-          return false;
-        } else if ( imgEntry.first_name.length<=2 ) {
-          alert( 'Please fill the first name more than 3 characters.' );
-          return false;
-        }
-        if ( imgEntry.last_name==='' ) {
-          alert( 'Please fill the last name.' );
-          return false;
-        } else if ( imgEntry.last_name.length<=2 ) {
-          alert( 'Please fill the last name more than 3 characters.' );
-          return false;
-        }
-
-        if ( imgEntry.zip==='' ) {
-          alert( 'Please fill the zip code.' );
-          return false;
-        }
-        if ( imgEntry.address==='' ) {
-          alert( 'Please fill the address.' );
-          return false;
-        }
-
-        if ( imgEntry.phone==='' ) {
-          alert( 'Please fill the phone number.' );
-          return false;
-        }
-        if ( imgEntry.email==='' ) {
-          alert( 'Please fill the email.' );
-          return false;
-        }
-        if ( imgEntry.details==='' ) {
-          alert( 'Please fill the details.' );
-          return false;
-        }
-        if ( imgEntry.landmark==='' ) {
-          alert( 'Please fill the landmark.' );
-          return false;
-        }
-
-        const imgData=new FormData();
-        imgData.append( 'first_name', imgEntry.first_name );
-        imgData.append( 'last_name', imgEntry.last_name );
-        imgData.append( 'address', imgEntry.address );
-        imgData.append( 'zip', imgEntry.address );
-        imgData.append( 'phone', imgEntry.phone );
-        imgData.append( 'email', imgEntry.email );
-        imgData.append( 'landmark', imgEntry.landmark );
-        imgData.append( 'details', imgEntry.details );
-        imgData.append( 'service', this.service );
-
-        const loading=await this.loadingController.create();
-        await loading.present();
-
-        await this.api.authApiPostFile( this.url, imgData, true ).then(
-          async ( res: any ) => {
-            loading.dismiss();
-            if ( res.success ) {
-              this.incrLen++;
-
-              if ( this.incrLen===this.arrLen ) {
-                await this.uploadImageData();
-              } else {
-                const user=await res.data.user;
-                localStorage.setItem( 'service_code', res.data.service_code );
-
-                localStorage.removeItem( 'service' );
-                alert( 'You request has been submitted successfully.' );
-                this.route.navigate( ['/thank-you'] );
-                return;
-              }
-            } else {
-              alert( JSON.stringify( res.message ) );
-              this.presentToast( 'File upload failed.' );
-              loading.dismiss();
-              this.loginErr.errStatus=true;
-              this.loginErr.msg=res.msg;
-
-              setTimeout( () => {
-                this.loginErr.errStatus=false;
-              }, 10000 );
-              return;
-            }
-          },
-          err => {
-            console.log( 'err', err );
-            if ( err.status===401 ) {
-              alert( err.error.message );
-              localStorage.clear();
-              this.route.navigate( ['/login'] );
-            } else {
-              alert( 'ngOnInit:=>'+JSON.stringify( err ) );
-            }
-          }
-
-        ).catch( err => {
-
-          console.log( 'err', err );
-          if ( err.status===401 ) {
-            alert( err.error.message );
-            localStorage.clear();
-            this.route.navigate( ['/login'] );
-          } else {
-            alert( err );
-            this.presentToast( 'Error while reading file.' );
-          }
-
-        } );
-
+        alert( 'Please upload at least one service issue file.' );
       }
 
     } else {
       if ( this.incrLen===this.arrLen ) {
         this.loginErr={
           errStatus: true,
-          msg: 'You have update your profile successfully.'
+          msg: 'You have uploaded your problem successfully.'
         };
         return;
       }
@@ -584,7 +480,7 @@ export class UserRegistrationPage implements OnInit {
   async deleteImage( index, imgEntry ) {
 
     const prompt=await this.alertCtrl.create( {
-      header: 'Are you sure want to delete ?',
+      header: 'Are you sure want to delete?',
       // message: this.address,
       buttons: [
         {
@@ -596,9 +492,9 @@ export class UserRegistrationPage implements OnInit {
         {
           text: 'Yes',
           handler: async data => {
-            await this.deleteFileFromLocalStorage( imgEntry );
+            // await this.deleteFileFromLocalStorage( imgEntry );
             this.fullData.splice( index, 1 );
-            this.checkEmptyValue();
+            // this.checkEmptyValue();
           }
         }
       ],
@@ -689,4 +585,31 @@ export class UserRegistrationPage implements OnInit {
 
   }
 
+
+  async onSubmit( values ) {
+    if ( this.fullData.length>0 ) {
+      values.service=localStorage.getItem( 'service' );
+      await this.api.postApiData( this.url, values, true ).then(
+        async ( res: any ) => {
+          if ( res.success ) {
+            const issueId=await res.data.service_id;
+            localStorage.setItem( 'service_code', res.data.service_code );
+            this.startUpload( issueId );
+          } else {
+            alert( 'line no.: 607' );
+            alert( res.message );
+            this.loginErr.errStatus=true;
+            this.loginErr.msg=res.message;
+
+            setTimeout( () => {
+              this.loginErr.errStatus=false;
+            }, 10000 );
+          }
+        },
+        err => alert( 'data upload error: '+JSON.stringify( err ) ) );
+    } else {
+      alert( 'Please select at least one problem image.' );
+      return 0;
+    }
+  }
 }
