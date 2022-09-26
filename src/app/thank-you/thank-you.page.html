@@ -64,7 +64,8 @@
           <p>Your assignment has been <br>submitted Successfully.</p>
           <br>
           <p>Your Assign ID is</p>
-          <span class="id">{{ serviceCode }}</span>
+          <span class="id" (click)="copyText(serviceCode)">{{ serviceCode }}</span>
+          <i class="fa fa-copy" (click)="copyText(serviceCode)"></i>
         </div>
         <div class="box-btn text-center">
           <a [routerLink]="['/category']" class="button btn">Assign another service</a>

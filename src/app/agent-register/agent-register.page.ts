@@ -139,16 +139,16 @@ export class AgentRegisterPage implements OnInit {
     this.userInfo=( localStorage.getItem( 'userInfo' ) )? JSON.parse( localStorage.getItem( 'userInfo' ) ):[];
 
     this.fullData=[];
-    // this.fullData=[{
-    //   first_name: ( this.userInfo.first_name )? this.userInfo.first_name:'',
-    //   last_name: ( this.userInfo.last_name )? this.userInfo.last_name:'',
-    //   phone: ( this.userInfo.phone )? this.userInfo.phone:'',
-    //   zip: ( this.userInfo.zip )? this.userInfo.zip:'',
-    //   address: ( this.userInfo.address )? this.userInfo.address:'',
-    //   service: ( this.userInfo.service )? this.userInfo.service:'',
-    //   experience: ( this.userInfo.address )? this.userInfo.experience:'',
-    //   image_path: ( this.userInfo.profile )? this.userInfo.profile:'../../assets/Images/sample-profile.png',
-    // }];
+    this.fullData=[{
+      first_name: ( this.userInfo.first_name )? this.userInfo.first_name:'',
+      last_name: ( this.userInfo.last_name )? this.userInfo.last_name:'',
+      phone: ( this.userInfo.phone )? this.userInfo.phone:'',
+      zip: ( this.userInfo.zip )? this.userInfo.zip:'',
+      address: ( this.userInfo.address )? this.userInfo.address:'',
+      service: ( this.userInfo.service )? this.userInfo.service:'',
+      experience: ( this.userInfo.address )? this.userInfo.experience:'',
+      image_path: ( this.userInfo.profile )? this.userInfo.profile:'../../assets/Images/sample-profile.png',
+    }];
 
   }
 

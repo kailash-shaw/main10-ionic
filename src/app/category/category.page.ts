@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+
 declare let $: any;
 declare let jQuery: any;
 @Component( {
@@ -8,7 +10,9 @@ declare let jQuery: any;
 } )
 export class CategoryPage implements OnInit {
 
-  constructor() { }
+  constructor(
+    private route: Router,
+  ) { }
 
   ngOnInit() {
     $( document ).ready( function () {
@@ -32,6 +36,13 @@ export class CategoryPage implements OnInit {
 
   setService( service ) {
     localStorage.setItem( 'service', service );
+  }
+
+  nextPage() {
+    if ( !localStorage.getItem( 'service' ) ) {
+      return 0;
+    }
+    this.route.navigate( ['/login'] );
   }
 
 }
