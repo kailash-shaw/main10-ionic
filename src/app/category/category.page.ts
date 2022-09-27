@@ -39,10 +39,9 @@ export class CategoryPage implements OnInit {
   }
 
   nextPage() {
-    if ( !localStorage.getItem( 'service' ) ) {
-      return 0;
+    if ( localStorage.getItem( 'service' ) ) {
+      this.route.navigate( ['/user-registration'] );
     }
-    this.route.navigate( ['/login'] );
   }
 
 }
