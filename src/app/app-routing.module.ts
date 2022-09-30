@@ -15,8 +15,12 @@ const routes: Routes=[
     path: 'profile/:mobile',
     loadChildren: () => import( './profile/profile.module' ).then( m => m.ProfilePageModule )
   },
+  // {
+  //   path: 'about-us',
+  //   loadChildren: () => import( './about-us/about-us.module' ).then( m => m.AboutUsPageModule )
+  // },
   {
-    path: 'about-us',
+    path: 'cms/:slug/:title',
     loadChildren: () => import( './about-us/about-us.module' ).then( m => m.AboutUsPageModule )
   },
   {

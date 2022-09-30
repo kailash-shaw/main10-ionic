@@ -35,6 +35,10 @@
                         src="assets/Images/service-icon.png" alt="">Assign New Service</a></li>
                   <li class="item"><a [routerLink]="['/login-agent']" class="menu-links"><img
                         src="assets/Images/partner-icon.png" alt="">Register as Partner</a></li>
+
+                  <li class="item" *ngFor="let p of appPages; let i = index"><a routerDirection="root"
+                      [routerLink]="[p.url]" class="menu-links"><img src="{{ p.icon }}"
+                        alt="{{ p.icon }}">{{p.title}}</a></li>
                   <li class="item"><a [routerLink]="['/about-us']" class="menu-links"><img
                         src="assets/Images/about-icon.png" alt="">About
                       Main10</a></li>

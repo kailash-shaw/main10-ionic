@@ -6,7 +6,7 @@
           <a class="back" href="#"><img src="assets/Images/left-arrow.png" alt=""></a>
         </div>
         <div class="col-8">
-          <p sclass="title">About Main10</p>
+          <p sclass="title">{{ title|titlecase  }}</p>
         </div>
         <div class="col-2">
           <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
@@ -35,9 +35,11 @@
                         src="assets/Images/service-icon.png" alt="">Assign New Service</a></li>
                   <li class="item"><a [routerLink]="['/login-agent']" class="menu-links"><img
                         src="assets/Images/partner-icon.png" alt="">Register as Partner</a></li>
-                  <li class="item"><a [routerLink]="['/about-us']" class="menu-links"><img
-                        src="assets/Images/about-icon.png" alt="">About
-                      Main10</a></li>
+
+                  <li class="item" *ngFor="let p of appPages; let i = index"><a routerDirection="root"
+                      [routerLink]="[p.url]" class="menu-links"><img src="{{ p.icon }}"
+                        alt="{{ p.icon }}">{{p.title}}</a></li>
+
                   <li class="item"><a href="#" class="menu-links"><img src="assets/Images/share-icon.png" alt="">Share
                       Main10</a>
                   </li>
