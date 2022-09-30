@@ -25,7 +25,7 @@ import {
 } from '@ionic-native/camera/ngx';
 import { NativeStorage } from '@ionic-native/native-storage/ngx';
 import { Crop } from '@ionic-native/crop/ngx';
-
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { File, FileEntry } from '@ionic-native/file/ngx';
 import { WebView } from '@ionic-native/ionic-webview/ngx';
@@ -37,6 +37,7 @@ import { finalize } from 'rxjs/operators';
 const STORAGE_KEY='kailash_shaw';
 
 import { ApiService } from '../services/api.service';
+import { HelperService } from '../services/helper.service';
 
 
 declare let RazorpayCheckout: any;
@@ -103,6 +104,8 @@ export class AgentRegisterPage implements OnInit {
   payment_status: any;
 
   constructor(
+    private helperService: HelperService,
+    private formBuilder: FormBuilder,
     private activatedRoute: ActivatedRoute,
     private router: ActivatedRoute,
     private route: Router,
@@ -129,6 +132,8 @@ export class AgentRegisterPage implements OnInit {
     private filePath: FilePath,
     private storage: NativeStorage,
   ) { }
+  validationsForm: FormGroup;
+  validationMessages=this.helperService.validationMessage();
 
   async ngOnInit() {
     await this.load();
@@ -149,6 +154,69 @@ export class AgentRegisterPage implements OnInit {
       experience: ( this.userInfo.address )? this.userInfo.experience:'',
       image_path: ( this.userInfo.profile )? this.userInfo.profile:'../../assets/Images/sample-profile.png',
     }];
+
+
+
+
+
+    this.validationsForm=this.formBuilder.group( {
+      first_name: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      last_name: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      email: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required,
+          Validators.pattern( '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$' )
+        ] )
+      ),
+      service: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      experience: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      address: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      phone: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.minLength( 10 ),
+          Validators.maxLength( 10 ),
+          Validators.required
+          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+        ] )
+      ),
+      zip: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.minLength( 6 ),
+          Validators.maxLength( 6 ),
+          Validators.required
+          // Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]+$')
+        ] )
+      )
+    } );
+    this.checkEmptyValue();
 
   }
 
@@ -330,53 +398,53 @@ export class AgentRegisterPage implements OnInit {
     }
 
   }
+  /*
+    async startUpload1() {
+      this.incrLen=0;
+      this.arrLen=this.postImage.length;
 
-  async startUpload1() {
-    this.incrLen=0;
-    this.arrLen=this.postImage.length;
+      this.fullData.map( async ( imgEntry ) => {
 
-    this.fullData.map( async ( imgEntry ) => {
+        const imgData=new FormData();
 
-      const imgData=new FormData();
+        // imgData.append( 'file', imgBlob,imgEntry.name );
+        imgData.append( 'file', 'file.name' );
+        imgData.append( 'name', imgEntry.user_name );
+        imgData.append( 'phone', imgEntry.phone );
 
-      // imgData.append( 'file', imgBlob,imgEntry.name );
-      imgData.append( 'file', 'file.name' );
-      imgData.append( 'name', imgEntry.user_name );
-      imgData.append( 'phone', imgEntry.phone );
-
-      imgData.append( 'address', imgEntry.address );
-      imgData.append( 'zip', imgEntry.zip );
-      imgData.append( 'experience', imgEntry.experience );
-      imgData.append( 'service', imgEntry.service );
+        imgData.append( 'address', imgEntry.address );
+        imgData.append( 'zip', imgEntry.zip );
+        imgData.append( 'experience', imgEntry.experience );
+        imgData.append( 'service', imgEntry.service );
 
 
-      const loading=await this.loadingController.create();
-      await loading.present();
-      await this.http.post( this.url, imgData ).pipe( finalize( () => {
+        const loading=await this.loadingController.create();
+        await loading.present();
+        await this.http.post( this.url, imgData ).pipe( finalize( () => {
 
-        this.loginErr={
-          errStatus: true,
-          msg: 'You have update your profile successfully.'
-        };
-        loading.dismiss();
-      } )
-      ).subscribe( async ( res: any ) => {
-
-        alert( `res=>${res}` );
-        alert( `res.status=>${res.status}` );
-        if ( res ) {
-          alert( res );
+          this.loginErr={
+            errStatus: true,
+            msg: 'You have update your profile successfully.'
+          };
           loading.dismiss();
-        } else {
-          this.presentToast( 'File upload failed.' );
-          loading.dismiss();
-        }
+        } )
+        ).subscribe( async ( res: any ) => {
+
+          alert( `res=>${res}` );
+          alert( `res.status=>${res.status}` );
+          if ( res ) {
+            alert( res );
+            loading.dismiss();
+          } else {
+            this.presentToast( 'File upload failed.' );
+            loading.dismiss();
+          }
+        } );
       } );
-    } );
 
 
-  }
-
+    }
+  */
   /***:- post api data -:***/
   async startUpload() {
 
@@ -479,15 +547,15 @@ export class AgentRegisterPage implements OnInit {
 
 
                     this.setData( user );
-                    alert( 'You have update your profile successfully.' );
+                    alert( 'You have created your profile successfully. Now you need to pay the registration charge.' );
 
                     setTimeout( async () => {
                       await this.load();
                     }, 3000 );
 
-                    // this.route.navigate( ['/payment'] );
+                    this.route.navigate( ['/payment'] );
                     // this.route.navigate( ['/thank-you-second'] );
-                    await this.payWithRazor();
+                    // await this.payWithRazor();
                     return;
                   } else {
                     await this.uploadImageData();
@@ -514,8 +582,30 @@ export class AgentRegisterPage implements OnInit {
                   localStorage.clear();
                   this.route.navigate( ['/login'] );
                 } else {
-                  alert( 'onSubmit:=>'+JSON.stringify( err ) );
                   loading.dismiss();
+
+                  if ( err.error.data ) {
+                    if ( err.error.data.phone ) {
+                      alert( err.error.data.phone[0] );
+                    }
+                    if ( err.error.data.first_name ) {
+                      alert( err.error.data.first_name[0] );
+                    }
+                    if ( err.error.data.last_name ) {
+                      alert( err.error.data.last_name[0] );
+                    }
+                    if ( err.error.data.zip ) {
+                      alert( err.error.data.zip[0] );
+                    }
+                    if ( err.error.data.address ) {
+                      alert( err.error.data.address[0] );
+                    }
+                    if ( err.error.data.file ) {
+                      alert( err.error.data.file[0] );
+                    }
+                  } else {
+                    alert( 'onSubmit:=>'+JSON.stringify( err ) );
+                  }
                 }
               }
             ).catch( err => {
@@ -600,10 +690,10 @@ export class AgentRegisterPage implements OnInit {
                 localStorage.setItem( 'userInfo', JSON.stringify( user ) );
                 localStorage.setItem( 'token', res.data.token );
                 this.userInfo=JSON.parse( localStorage.getItem( 'userInfo' ) );
-                alert( 'You have update your profile successfully.' );
-                // this.route.navigate( ['/payment'] );
+                alert( 'You have created your profile successfully. Now you need to pay the registration charge.' );
+                this.route.navigate( ['/payment'] );
                 // this.route.navigate( ['/thank-you-second'] );
-                await this.payWithRazor();
+                // await this.payWithRazor();
                 return;
               } else {
                 await this.uploadImageData();
@@ -751,7 +841,9 @@ export class AgentRegisterPage implements OnInit {
   checkEmptyValue() {
     let count=0;
     this.fullData.map( ( e, i ) => {
-      if ( !e.first_name||!e.last_name||!e.address||!e.phone||!e.service||!e.experience ) {
+      console.log( 'xxxx', e );
+
+      if ( e.first_name&&e.last_name&&e.address&&e.phone&&e.service&&e.experience&&e.filePath ) {
         count++;
       }
     } );
@@ -770,84 +862,95 @@ export class AgentRegisterPage implements OnInit {
 
 
 
+  /*
+    async payWithRazor() {
+      await this.api.razarPay( RazorpayCheckout, this.razor_key, this.paymentAmount ).then(
+        async ( res: any ) => {
+          console.log( 'dfdfdf', res );
+          if ( res.status ) {
+            await this.updateAgentPayment( res.paymentId, 'success' );
+          } else {
+            alert( res.message );
+          }
+        },
+        err => {
+          console.log( 'err', err );
 
-  async payWithRazor() {
-    await this.api.razarPay( RazorpayCheckout, this.razor_key, this.paymentAmount ).then(
-      async ( res: any ) => {
-        console.log( 'dfdfdf', res );
-        if ( res.status ) {
-          await this.updateAgentPayment( res.paymentId, 'success' );
-        } else {
-          alert( res.message );
         }
-      },
-      err => {
-        console.log( 'err', err );
 
-      }
+      ).catch( err => {
 
-    ).catch( err => {
-
-      console.log( 'err', err );
-      if ( err.status===401 ) {
-        alert( err.error.message );
-        localStorage.clear();
-        this.route.navigate( ['/login'] );
-      } else {
-        alert( err );
-        this.presentToast( 'Error while reading file.' );
-      }
-
-    } );
-
-  }
-
-
-  async updateAgentPayment( paymentId, paymentStatus ) {
-    const data={
-      payment_id: paymentId,
-      payment_amount: this.paymentAmount/100,
-      payment_status: paymentStatus
-    };
-
-    await this.api.authApiPostData( 'update-agent-payment', data, true ).then(
-      async ( res: any ) => {
-
-        if ( res.success ) {
-          alert( 'Your account has been created successfully.' );
-          this.route.navigate( ['/thank-you-second'] );
-          return;
-        } else {
-          alert( JSON.stringify( res.message ) );
-
-          this.loginErr.errStatus=true;
-          this.loginErr.msg=res.msg;
-
-          return;
-        }
-      },
-      err => {
         console.log( 'err', err );
         if ( err.status===401 ) {
-          alert( 'auth error:=>'+JSON.stringify( err ) );
+          alert( err.error.message );
+          localStorage.clear();
           this.route.navigate( ['/login'] );
         } else {
-          alert( 'ngOnInit:=>'+JSON.stringify( err ) );
+          alert( err );
+          this.presentToast( 'Error while reading file.' );
         }
-      }
 
-    ).catch( err => {
+      } );
 
-      console.log( 'err', err );
-      if ( err.status===401 ) {
-        alert( err.error.message );
-        localStorage.clear();
-        this.route.navigate( ['/login'] );
+    }
+
+
+    async updateAgentPayment( paymentId, paymentStatus ) {
+      const data={
+        payment_id: paymentId,
+        payment_amount: this.paymentAmount/100,
+        payment_status: paymentStatus
+      };
+
+      await this.api.authApiPostData( 'update-agent-payment', data, true ).then(
+        async ( res: any ) => {
+
+          if ( res.success ) {
+            alert( 'Your account has been created successfully.' );
+            this.route.navigate( ['/thank-you-second'] );
+            return;
+          } else {
+            alert( JSON.stringify( res.message ) );
+
+            this.loginErr.errStatus=true;
+            this.loginErr.msg=res.msg;
+
+            return;
+          }
+        },
+        err => {
+          console.log( 'err', err );
+          if ( err.status===401 ) {
+            alert( 'auth error:=>'+JSON.stringify( err ) );
+            this.route.navigate( ['/login'] );
+          } else {
+            alert( 'ngOnInit:=>'+JSON.stringify( err ) );
+          }
+        }
+
+      ).catch( err => {
+
+        console.log( 'err', err );
+        if ( err.status===401 ) {
+          alert( err.error.message );
+          localStorage.clear();
+          this.route.navigate( ['/login'] );
+        } else {
+          alert( err );
+          this.presentToast( 'Error while reading file.' );
+        }
+
+      } );
+    }
+
+
+    async onSubmit( values ) {
+      if ( this.fullData.length>0 ) {
+        console.log( 'valuesvalues', values );
+
       } else {
-        alert( err );
-        this.presentToast( 'Error while reading file.' );
+        alert( 'Please select at least one problem image.' );
+        return 0;
       }
-
-    } );
-  }
+    }*/
 }

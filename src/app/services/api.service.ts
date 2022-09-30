@@ -198,7 +198,7 @@ export class ApiService {
   }
 
   /***:- post api data -:***/
-  async razarPay( RazorpayCheckout, razor_key, paymentAmount ) {
+  async razarPay( RazorpayCheckout, paymentAmount ) {
 
     return new Promise<any>( async ( resolve, reject ) => {
 
@@ -206,16 +206,16 @@ export class ApiService {
         description: 'Credits towards main10 registrations',
         image: 'https://i.imgur.com/3g7nmJC.png',
         currency: 'INR', // your 3 letter currency code
-        key: razor_key, // your Key Id from Razorpay dashboard
+        key: environment.razorKeyId, // your Key Id from Razorpay dashboard
         amount: paymentAmount, // Payment amount in smallest denomiation e.g. cents for USD
-        name: 'User Name',
+        name: 'Main10',
         prefill: {
-          email: 'kailash.shaw17@gmail.com',
-          contact: '9163003897',
-          name: 'Kailash Shaw'
+          email: 'thebengalengineering@gmail.com',
+          contact: '9874829529',
+          name: 'Souvik Sarkar'
         },
         theme: {
-          color: '#F41A71'
+          color: '#f03568'
         },
         modal: {
           ondismiss() {

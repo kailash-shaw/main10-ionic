@@ -77,26 +77,59 @@
 
 
                   <div class="registration-form">
-                    <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
+                    <!-- <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
                       *ngIf="loginErr.errStatus">
                       {{ loginErr.msg }}
-                    </label>
+                    </label> -->
 
 
-                    <form name="" action="" method="">
+                    <form name="" action="" method="" [formGroup]="validationsForm">
+
                       <input type="text" class="form-control" id="first_name" placeholder="Enter Your First Name"
                         (change)="updateOpt($event,i,'first_name')" value="{{ p.first_name }}" name="first_name"
-                        required>
+                        required formControlName="first_name">
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.first_name">
+                          <div class="error-message" *ngIf="validationsForm.get('first_name').hasError(validation.type) && (validationsForm.get('first_name').dirty ||
+              validationsForm.get('first_name').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
 
                       <input type="text" class="form-control" id="last_name" placeholder="Enter Your Last Name"
-                        (change)="updateOpt($event,i,'last_name')" value="{{ p.last_name }}" name="last_name" required>
+                        (change)="updateOpt($event,i,'last_name')" value="{{ p.last_name }}" name="last_name" required
+                        formControlName="last_name">
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.last_name">
+                          <div class="error-message" *ngIf="validationsForm.get('last_name').hasError(validation.type) &&
+                  (validationsForm.get('last_name').dirty ||
+              validationsForm.get('last_name').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
 
                       <input type="tel" class="form-control" (change)="updateOpt($event,i,'phone')"
-                        value="{{ p.phone }}" id="phone" placeholder="Enter Your Phone" name="phone" required>
+                        value="{{ p.phone }}" id="phone" placeholder="Enter Your Phone" name="phone" required
+                        formControlName="phone">
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.phone">
+                          <div class="error-message" *ngIf="validationsForm.get('phone').hasError(validation.type) && (validationsForm.get('phone').dirty ||
+              validationsForm.get('phone').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
+
 
 
                       <ion-select placeholder="Choose service type" [multiple]="true" class="form-control"
-                        (ionChange)="updateOpt($event,i,'service')" value="{{ p.service }}" name="service" required>
+                        (ionChange)="updateOpt($event,i,'service')" value="{{ p.service }}" name="service" required
+                        formControlName="service">
 
                         <ion-select-option value="High Tension Electrical">High Tension Electrical</ion-select-option>
                         <ion-select-option value="Low Tension Electrical">Low Tension Electrical</ion-select-option>
@@ -110,15 +143,61 @@
                         <ion-select-option value="House keeping">Furniture</ion-select-option>
                         <ion-select-option value="Gardening">Gardening</ion-select-option>
                       </ion-select>
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.service">
+                          <div class="error-message" *ngIf="validationsForm.get('service').hasError(validation.type) &&
+                  (validationsForm.get('service').dirty ||
+              validationsForm.get('service').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
+
 
                       <input type="text" class="form-control" id="address" placeholder="Enter Your Address"
-                        (change)="updateOpt($event,i,'address')" value="{{ p.address }}" name="address" required>
+                        (change)="updateOpt($event,i,'address')" value="{{ p.address }}" name="address" required
+                        formControlName="address">
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.address">
+                          <div class="error-message" *ngIf="validationsForm.get('address').hasError(validation.type) &&
+                  (validationsForm.get('address').dirty ||
+              validationsForm.get('address').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
 
-                      <input id="zip" class="form-control" name="zip" type="number" placeholder="Enter Postal Pin"
-                        (change)="updateOpt($event,i,'zip')" value="{{ p.zip }}" name="zip" required>
+
+                      <input id="zip" class="form-control" name="zip" type="tel" placeholder="Enter Postal Pin"
+                        (change)="updateOpt($event,i,'zip')" value="{{ p.zip }}" name="zip" required
+                        formControlName="zip">
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.zip">
+                          <div class="error-message" *ngIf="validationsForm.get('zip').hasError(validation.type) && (validationsForm.get('zip').dirty ||
+              validationsForm.get('zip').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
+
+
                       <input type="number" class="form-control" id="experience"
                         placeholder="How many years you are working?" (change)="updateOpt($event,i,'experience')"
-                        value="{{ p.experience }}" name="experience" required>
+                        value="{{ p.experience }}" name="experience" required formControlName="experience">
+                      <div class="validation-errors">
+                        <ng-container *ngFor="let validation of validationMessages.experience">
+                          <div class="error-message" *ngIf="validationsForm.get('experience').hasError(validation.type) &&
+                            (validationsForm.get('experience').dirty ||
+              validationsForm.get('experience').touched)">
+                            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                            <ion-label color="danger"> {{ validation.message }}</ion-label>
+                          </div>
+                        </ng-container>
+                      </div>
+
 
 
                       <div class="upload-img" (click)="selectImage()">
@@ -134,8 +213,11 @@
                       </div>
 
                       <div class="col-12  px-0 mx-0 text-center">
-                        <button type="submit" class="btn submit" (click)="startUpload()">Register
-                          Now </button>
+                        <button type="submit" class="btn submit" (click)="startUpload()"
+                          [disabled]="!validateSubmitBtn">Register
+                          Now</button>
+                        <!-- <button type="submit" class="btn submit" [routerLink]="['/payment']">Pay
+                          Now </button> -->
                       </div>
 
                     </form>

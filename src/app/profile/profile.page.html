@@ -56,7 +56,7 @@
     <div class="content-fild profile-content" *ngIf="showForm">
       <div class="row">
         <div class="col-10">
-          <div class="profile-pic"><img src="{{ userInfo.profile_image }}" alt=""></div>
+          <div class="profile-pic"><img src="{{ userInfo.profile_image }}" alt="{{ userInfo.profile_image }}"></div>
           <!-- <p class="profation">Electricals</p> -->
           <h4 class="name">{{ userInfo.first_name }} {{ userInfo.last_name }}</h4>
         </div>
@@ -96,11 +96,22 @@
         </div>
       </div>
       <div class="row">
+        <div class="col-8">
+          <p class="atatus">Registration Payment Status</p>
+          <h4 class="active">{{ (userInfo.payment_id)?'Paid':'Unpaid' }} </h4>
+        </div>
+        <div class="col-4  px-0 mx-0 text-center" *ngIf="!userInfo.payment_id">
+          <button type="submit" class="btn  btn-danger" [routerLink]="['/payment']">Pay Now</button>
+        </div>
+      </div>
+
+      <div class="row">
         <div class="col-12">
           <p class="atatus">Status</p>
           <h4 class="active">{{ userInfo.status==1?'Active':'Inactive' }}</h4>
         </div>
       </div>
+
 
     </div>
     <div class="content-fild profile-content" *ngIf="!showForm">

@@ -26,14 +26,19 @@ import { FilePath } from '@ionic-native/file-path/ngx';
 import { NativeStorage } from '@ionic-native/native-storage/ngx';
 import { SharedModule } from './shared/shared.module';
 
+import { PDFGenerator } from '@ionic-native/pdf-generator/ngx';
+import { InvoiceComponent } from './components/invoice/invoice.component';
+
 @NgModule( {
-  declarations: [AppComponent],
+  declarations: [AppComponent, InvoiceComponent],
   imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule,
     // IonicStorageModule.forRoot(),
     SharedModule,
     HttpClientModule
   ],
-  providers: [StatusBar,
+  providers: [
+    PDFGenerator,
+    StatusBar,
     SplashScreen,
     Camera,
     Crop,

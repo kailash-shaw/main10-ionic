@@ -14,6 +14,12 @@ export class HelperService {
   validationMessage() {
     return {
       /***:- add inspection validation-:***/
+      experience: [
+        { type: 'required', message: 'Please select service you provide.' }
+      ],
+      service: [
+        { type: 'required', message: 'Please enter the work experience.' }
+      ],
       first_name: [
         { type: 'required', message: 'Please enter the first name.' }
       ],

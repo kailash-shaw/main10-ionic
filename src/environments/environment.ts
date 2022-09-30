@@ -4,7 +4,9 @@
 
 export const environment={
   production: false,
-  url: 'http://main10.local/api/'
+  url: 'http://main10.local/api/',
+  razorKeyId: 'rzp_test_LnnWUjLypDZoTc',
+  razorSecretKey: 'B6TWsIwgwxB3lj21R9Efz1BN'
 };
 
 /*
